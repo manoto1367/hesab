@@ -119,7 +119,7 @@ header{position:relative}
 </style>
 </head>
 <body>
-<header><button id="hb" class="hb" aria-label="منو"><i></i><i></i><i></i></button><h1>💰 حساب</h1><p>ثبت، گزارش و داشبورد هزینه‌های روستاها — همه مبالغ به تومان</p></header>
+<header><button id="hb" class="hb" aria-label="منو"><i></i><i></i><i></i></button><h1>💰 حساب</h1><p>ثبت، گزارش و داشبورد هزینه‌های روستاها — همه مبالغ به ریال</p></header>
 <div id="ov"></div>
 <aside id="dr" class="dr"><button class="x2" id="xc" aria-label="بستن">✕</button>
 <div id="lg"><h3>☁️ ورود به حساب Supabase</h3>
@@ -167,22 +167,22 @@ header{position:relative}
 <div><label>نوع خدمات (از تب «نوع خدمات»)</label><select id="svt"></select></div>
 <div><label>واحد خدمات</label><select id="svu"></select></div>
 <div><label>تعداد</label><input id="area" type="number" min="0" step="any" inputmode="decimal"></div>
-<div><label>قیمت هر واحد (تومان) — خودکار بر اساس نوع خدمات</label><input id="ac" type="number" readonly><div class="wd" id="w_ac"></div></div>
+<div><label>قیمت هر واحد (ریال) — خودکار بر اساس نوع خدمات</label><input id="ac" type="number" readonly><div class="wd" id="w_ac"></div></div>
 <div><label>قیمت این خدمت (تعداد × قیمت هر واحد)</label><input id="fc" readonly value="۰"><div class="wd" id="w_fc"></div></div>
 <div style="grid-column:1/-1"><button type="button" class="btn g" id="sl_add">➕ افزودن این خدمت به لیست این نفر</button>
-<div id="sl_w" style="display:none;margin-top:10px"><div class="tw"><table><thead><tr><th>نوع خدمات</th><th>واحد</th><th>تعداد</th><th>قیمت هر واحد</th><th>قیمت</th><th></th></tr></thead><tbody id="sl_b"></tbody></table></div><div class="tot"><span>جمع خدمات این نفر</span><b id="sl_t">۰ تومان</b></div></div></div>
-<div><label>کرایه ماشین (تومان)</label><input id="rent" type="number" min="0" inputmode="numeric"><div class="wd" id="w_rent"></div></div>
+<div id="sl_w" style="display:none;margin-top:10px"><div class="tw"><table><thead><tr><th>نوع خدمات</th><th>واحد</th><th>تعداد</th><th>قیمت هر واحد</th><th>قیمت</th><th></th></tr></thead><tbody id="sl_b"></tbody></table></div><div class="tot"><span>جمع خدمات این نفر</span><b id="sl_t">۰ ریال</b></div></div></div>
+<div><label>کرایه ماشین (ریال)</label><input id="rent" type="number" min="0" inputmode="numeric"><div class="wd" id="w_rent"></div></div>
 <div><label>نوع ماشین</label><input id="veh" list="vl" placeholder="نوع ماشین را وارد کنید"><datalist id="vl"></datalist></div>
-<div><label>هزینه‌های متفرقه (تومان)</label><input id="misc" type="number" min="0" inputmode="numeric"><div class="wd" id="w_misc"></div></div>
+<div><label>هزینه‌های متفرقه (ریال)</label><input id="misc" type="number" min="0" inputmode="numeric"><div class="wd" id="w_misc"></div></div>
 </div>
-<div class="tot"><span>جمع کل این رکورد</span><b id="sum">۰ تومان</b></div>
+<div class="tot"><span>جمع کل این رکورد</span><b id="sum">۰ ریال</b></div>
 <div class="row"><button class="btn" id="add">➕ افزودن</button><button class="btn g" id="cn" style="display:none">انصراف از ویرایش</button><button class="btn g" id="demo">نمونه داده</button><button class="btn g" id="clr">پاک‌کردن همه</button></div>
 </div>
 <div class="card"><h3>رکوردهای ثبت‌شده</h3><div class="tw"><table><thead><tr><th>تاریخ</th><th>نام و نام خانوادگی</th><th>روستا</th><th>خدمات</th><th>قیمت نهایی</th><th>کرایه</th><th>ماشین</th><th>متفرقه</th><th>جمع</th><th>واریز</th><th></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div><div id="e1" class="empty">هنوز رکوردی ثبت نشده است.</div></div>
 </section>
 <section id="te">
 <div class="card"><h3>🧮 هزینه خدمات نهایی</h3>
-<div class="grid"><div><label>هزینه خدمات نهایی (تومان)</label><input id="fo" type="number" min="0" inputmode="numeric"><div class="wd" id="w_fo"></div><div class="wd" id="fm" style="color:var(--mut)"></div></div>
+<div class="grid"><div><label>هزینه خدمات نهایی (ریال)</label><input id="fo" type="number" min="0" inputmode="numeric"><div class="wd" id="w_fo"></div><div class="wd" id="fm" style="color:var(--mut)"></div></div>
 <div><label>مجموع خودکار رکوردهای واریزشده (سبز)</label><input id="fa" readonly></div></div>
 <div class="row"><button class="btn" id="fs">✅ ثبت هزینه خدمات نهایی</button><button class="btn g" id="fr">بازگشت به مجموع خودکار</button></div></div>
 <div class="card"><h3>🛒 خرید مواد شوینده و وسایل مورد نیاز</h3>
@@ -197,24 +197,24 @@ header{position:relative}
 <section id="tk">
 <div class="card"><h3>🛒 خرید مواد شوینده و وسایل مورد نیاز</h3>
 <div class="grid"><div><label>شرح (مثلاً: شامپو فرش، برس، پمپ)</label><input id="kd"></div>
-<div><label>مبلغ خرید (تومان)</label><input id="ka" type="number" min="0" inputmode="numeric"><div class="wd" id="w_ka"></div></div></div>
+<div><label>مبلغ خرید (ریال)</label><input id="ka" type="number" min="0" inputmode="numeric"><div class="wd" id="w_ka"></div></div></div>
 <div class="row"><button class="btn" id="kadd">➕ افزودن خرید</button></div><div class="wd" id="km"></div></div>
-<div class="card"><h3>لیست خریدها</h3><div class="tw"><table><thead><tr><th>شرح</th><th>مبلغ (تومان)</th><th></th></tr></thead><tbody id="kb"></tbody><tfoot id="kf"></tfoot></table></div><div id="ke" class="empty">هنوز خریدی ثبت نشده است.</div>
-<div class="tot"><span>مجموع خرید</span><b id="kst">۰ تومان</b></div></div>
+<div class="card"><h3>لیست خریدها</h3><div class="tw"><table><thead><tr><th>شرح</th><th>مبلغ (ریال)</th><th></th></tr></thead><tbody id="kb"></tbody><tfoot id="kf"></tfoot></table></div><div id="ke" class="empty">هنوز خریدی ثبت نشده است.</div>
+<div class="tot"><span>مجموع خرید</span><b id="kst">۰ ریال</b></div></div>
 </section>
 <section id="tp">
 <div class="card"><h3>💸 ثبت واریز</h3><div class="seg" id="ptp"><button class="on" data-k="c">👥 به همکار</button><button data-k="d">🧴 حساب مواد شوینده</button></div>
 <div class="grid">
 <div><label id="pnl">نام و نام خانوادگی همکار</label><input id="pn"></div>
 <div><label>شماره کارت (۱۶ رقم)</label><input id="pc" inputmode="numeric" dir="ltr" maxlength="24" placeholder="0000 0000 0000 0000"></div>
-<div><label>مبلغ (تومان)</label><input id="pa" type="number" min="0" inputmode="numeric"><div class="wd" id="w_pa"></div></div>
+<div><label>مبلغ (ریال)</label><input id="pa" type="number" min="0" inputmode="numeric"><div class="wd" id="w_pa"></div></div>
 <div><label>شماره رسید</label><input id="pr" inputmode="numeric" dir="ltr"></div>
 <div style="grid-column:1/-1"><label>تاریخ واریز (شمسی)</label><div class="dt"><select id="pd_d"></select><select id="pd_m"></select><select id="pd_y"></select></div></div>
 </div>
 <div class="row"><button class="btn" id="pk">✅ ثبت واریز</button></div><div class="wd" id="pm"></div></div>
 <div class="kpis" id="ps"></div>
 <div class="card"><h3>لیست واریزها</h3><div class="row" style="margin:0 0 10px"><button class="btn g" id="pv">👁 نمایش شماره کارت‌ها</button></div>
-<div class="tw"><table><thead><tr><th>تاریخ واریز</th><th>نوع واریز</th><th>نام و نام خانوادگی</th><th>شماره کارت</th><th>مبلغ (تومان)</th><th>شماره رسید</th><th></th></tr></thead><tbody id="pb"></tbody><tfoot id="pf"></tfoot></table></div><div id="pe" class="empty">هنوز واریزی ثبت نشده است.</div></div>
+<div class="tw"><table><thead><tr><th>تاریخ واریز</th><th>نوع واریز</th><th>نام و نام خانوادگی</th><th>شماره کارت</th><th>مبلغ (ریال)</th><th>شماره رسید</th><th></th></tr></thead><tbody id="pb"></tbody><tfoot id="pf"></tfoot></table></div><div id="pe" class="empty">هنوز واریزی ثبت نشده است.</div></div>
 </section>
 <section id="tv">
 <div class="card"><h3>🏪 مشخصات فروشنده</h3>
@@ -240,13 +240,13 @@ header{position:relative}
 <div><label>نوع خدمات</label><input id="sv_t" list="sv_dl" placeholder="مثلاً: شستشوی فرش"><datalist id="sv_dl"></datalist></div>
 <div><label>واحد خدمات</label><select id="sv_u"><option>متر</option><option>تعداد</option><option>نفر</option><option>تخته</option></select></div>
 <div><label>تعداد</label><input id="sv_q" type="number" min="0" step="any" inputmode="decimal"></div>
-<div><label>قیمت هر واحد (تومان)</label><input id="sv_p" type="number" min="0" inputmode="numeric"><div class="wd" id="w_sv_p"></div></div>
+<div><label>قیمت هر واحد (ریال)</label><input id="sv_p" type="number" min="0" inputmode="numeric"><div class="wd" id="w_sv_p"></div></div>
 <div><label>قیمت (تعداد × قیمت هر واحد)</label><input id="sv_a" readonly value="۰"><div class="wd" id="w_sv_a"></div></div>
 </div>
-<div class="tot"><span>قیمت این خدمت</span><b id="sv_sum">۰ تومان</b></div>
+<div class="tot"><span>قیمت این خدمت</span><b id="sv_sum">۰ ریال</b></div>
 <div class="row"><button class="btn" id="sv_add">➕ افزودن</button><button class="btn g" id="sv_cn" style="display:none">انصراف از ویرایش</button></div></div>
 <div class="kpis" id="sv_k"></div>
-<div class="card"><h3>لیست خدمات <span id="sv_c"></span></h3><div class="tw"><table><thead><tr><th>#</th><th>نوع خدمات</th><th>واحد</th><th>تعداد</th><th>قیمت هر واحد</th><th>قیمت (تومان)</th><th></th></tr></thead><tbody id="sv_b"></tbody><tfoot id="sv_f"></tfoot></table></div><div id="sv_e" class="empty">هنوز خدماتی ثبت نشده است.</div></div>
+<div class="card"><h3>لیست خدمات <span id="sv_c"></span></h3><div class="tw"><table><thead><tr><th>#</th><th>نوع خدمات</th><th>واحد</th><th>تعداد</th><th>قیمت هر واحد</th><th>قیمت (ریال)</th><th></th></tr></thead><tbody id="sv_b"></tbody><tfoot id="sv_f"></tfoot></table></div><div id="sv_e" class="empty">هنوز خدماتی ثبت نشده است.</div></div>
 </section>
 <section id="t2">
 <div class="seg" id="pt"><button class="on" data-p="d">📆 روزانه</button><button data-p="m">🗓 ماهانه</button></div>
@@ -292,14 +292,14 @@ function toRow(r){return{y:r.y,m:r.m,d:r.d,village:r.v,area:r.a,unit_price:r.up|
 function fromRow(x){return{id:x.id,y:x.y,m:x.m,d:x.d,v:x.village,a:+x.area,up:+x.unit_price,ac:+x.area_cost,rent:+x.rent,veh:x.vehicle,n:x.person||'',st:x.service||'',su:x.unit||'',items:x.items||[],pay:!!x.paid,misc:+x.misc}}
 function syncNew(){if(!SB||!user)return Promise.resolve();var p=data.filter(function(r){return!r.id});if(!p.length)return Promise.resolve();return SB.from('hesab_records').insert(p.map(toRow)).select().then(function(res){if(res.error){msg('خطا در ذخیره: '+res.error.message);return}res.data.forEach(function(x,i){p[i].id=x.id})})}
 function loadRemote(){return SB.from('hesab_records').select('*').order('created_at').then(function(res){if(res.error){msg('خطا در بارگذاری: '+res.error.message);return}data=res.data.map(fromRow);render();loadLists()})}
-function T(n){return fa.format(Math.round(n))+' تومان'}
+function T(n){return fa.format(Math.round(n))+' ریال'}
 function pd(r){return r.y+'/'+('0'+r.m).slice(-2)+'/'+('0'+r.d).slice(-2)}
 function fd(r){return fa.format(r.d)+' '+MN[r.m-1]+' '+String(r.y).replace(/\d/g,function(c){return'۰۱۲۳۴۵۶۷۸۹'[c]})}
 function N(i){return Math.max(0,+$(i).value||0)}
 var U=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه','ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هجده','هجده','نوزده'],TN=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'],HH=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'],SC=['','هزار','میلیون','میلیارد','تریلیون','کوادریلیون'];
 U[18]='هیجده';
 function w3(n){var r=[],h=Math.floor(n/100),t=n%100;if(h)r.push(HH[h]);if(t){if(t<20)r.push(U[t]);else r.push(TN[Math.floor(t/10)]+(t%10?' و '+U[t%10]:''))}return r.join(' و ')}
-function words(n){n=Math.round(n);if(!n)return'';var p=[],i=0;while(n>0&&i<SC.length){var x=n%1000;if(x)p.unshift(w3(x)+(SC[i]?' '+SC[i]:''));n=Math.floor(n/1000);i++}return p.join(' و ')+' تومان'}
+function words(n){n=Math.round(n);if(!n)return'';var p=[],i=0;while(n>0&&i<SC.length){var x=n%1000;if(x)p.unshift(w3(x)+(SC[i]?' '+SC[i]:''));n=Math.floor(n/1000);i++}return p.join(' و ')+' ریال'}
 function calc(){var f=$('svt').value?N('area')*N('ac'):0,lt=0;lines.forEach(function(x){lt+=x.t});$('fc').value=fa.format(f);$('sum').textContent=T(lt+f+N('rent')+N('misc'));['ac','rent','misc'].forEach(function(i){$('w_'+i).textContent=words(N(i))});$('w_fc').textContent=words(f)}
 ['area','ac','rent','misc'].forEach(function(i){$(i).oninput=calc});
 function recLines(r){return(r.items&&r.items.length)?r.items:[{st:r.st||'متراژ',su:r.su||(r.st?'':'متر'),q:r.a,p:r.up||(r.a?Math.round(r.ac/r.a):0),t:r.ac}]}
@@ -313,8 +313,8 @@ var h='<div class="iv-np"><button onclick="window.print()">🖨 چاپ</button><
 +'<div class="iv-top"><div class="iv-a"><div><b>شماره فاکتور: </b>'+f(i+1)+'</div></div><div class="iv-c">صورتحساب خدمات</div><div class="iv-b"><div><b>تاریخ: </b>'+fd(r)+'</div></div></div>'
 +'<div class="iv-bar">مشخصات فروشنده</div><div class="iv-box"><div><b>نام فروشنده: </b>'+ed(sdr.n)+'</div><div><b>شماره تماس: </b>'+ed(sdr.p)+'</div><div class="iv-f"><b>نشانی: </b>'+ed(sdr.a)+'</div></div>'
 +'<div class="iv-bar">مشخصات خریدار</div><div class="iv-box"><div><b>نام و نام خانوادگی: </b>'+esc(r.n||'—')+'</div><div><b>روستا: </b>'+esc(r.v)+'</div><div><b>وضعیت پرداخت: </b>'+(r.pay?'پرداخت شده':'پرداخت نشده')+'</div></div>'
-+'<div class="iv-bar">مشخصات کالا یا خدمات مورد معامله</div><div class="iv-tw2"><table><thead><tr><th style="width:44px">ردیف</th><th>شرح خدمات</th><th>واحد</th><th>تعداد</th><th>مبلغ واحد (تومان)</th><th>مبلغ کل (تومان)</th></tr></thead><tbody>'+rows+'</tbody>'
-+'<tfoot><tr><td colspan="5">جمع خدمات</td><td>'+f(r.ac)+'</td></tr><tr><td colspan="5">کرایه ماشین</td><td>'+f(r.rent)+'</td></tr><tr><td colspan="5">هزینه‌های متفرقه</td><td>'+f(r.misc)+'</td></tr><tr class="iv-g"><td colspan="5">جمع کل قابل پرداخت (تومان)</td><td>'+f(tot)+'</td></tr></tfoot></table></div>'
++'<div class="iv-bar">مشخصات کالا یا خدمات مورد معامله</div><div class="iv-tw2"><table><thead><tr><th style="width:44px">ردیف</th><th>شرح خدمات</th><th>واحد</th><th>تعداد</th><th>مبلغ واحد (ریال)</th><th>مبلغ کل (ریال)</th></tr></thead><tbody>'+rows+'</tbody>'
++'<tfoot><tr><td colspan="5">جمع خدمات</td><td>'+f(r.ac)+'</td></tr><tr><td colspan="5">کرایه ماشین</td><td>'+f(r.rent)+'</td></tr><tr><td colspan="5">هزینه‌های متفرقه</td><td>'+f(r.misc)+'</td></tr><tr class="iv-g"><td colspan="5">جمع کل قابل پرداخت (ریال)</td><td>'+f(tot)+'</td></tr></tfoot></table></div>'
 +'<div class="iv-bx"><b>مبلغ به حروف: </b>'+words(tot)+'</div><div class="iv-bx iv-tall"><b>توضیحات: </b></div>'+bkh
 +'<div class="iv-sg"><div>مهر و امضای فروشنده</div><div>امضای خریدار</div></div></div>';
 var o=document.getElementById('invov');if(!o){o=document.createElement('div');o.id='invov';document.body.appendChild(o)}
@@ -332,8 +332,8 @@ save();['nm','vil','area','ac','rent','veh','misc'].forEach(function(i){$(i).val
 $('clr').onclick=function(){if(data.length&&confirm('همه رکوردها پاک شود؟')){if(SB&&user)SB.from('hesab_records').delete().eq('user_id',user.id).then(function(){});data=[];save();render()}};
 $('demo').onclick=function(){var vs=['ده‌نو','گلستان','سرچشمه','بیدآباد'],vh=['نیسان','وانت','کامیون'];for(var i=0;i<12;i++){var a=40+Math.floor(Math.random()*160);data.push({y:J[0],m:J[1],d:Math.max(1,J[2]-Math.floor(i/2)),v:vs[i%4],a:a,up:45000,ac:a*45000,rent:(1+i%3)*600000,veh:vh[i%3],misc:Math.floor(Math.random()*8)*100000})}save();render()};
 function tt(r){return r.ac+r.rent+r.misc}
-function vr(s){var k=Object.keys(s.veh||{});return k.length?k.map(function(x){return['🚚 کرایه '+x,s.veh[x],' تومان']}):[['🚚 کرایه ماشین',0,' تومان']]}
-function kp(el,A){var s=A.s,it=[['🧱 هزینه خدمات نهایی',s.ac,' تومان']].concat(vr(s),[['🧾 متفرقه',s.misc,' تومان'],['💰 جمع کل',s.t,' تومان'],['📐 مقدار کل خدمات',s.a,''],['🗂 تعداد رکورد',s.n,'']]);
+function vr(s){var k=Object.keys(s.veh||{});return k.length?k.map(function(x){return['🚚 کرایه '+x,s.veh[x],' ریال']}):[['🚚 کرایه ماشین',0,' ریال']]}
+function kp(el,A){var s=A.s,it=[['🧱 هزینه خدمات نهایی',s.ac,' ریال']].concat(vr(s),[['🧾 متفرقه',s.misc,' ریال'],['💰 جمع کل',s.t,' ریال'],['📐 مقدار کل خدمات',s.a,''],['🗂 تعداد رکورد',s.n,'']]);
 el.innerHTML=it.map(function(i){return'<div class="k"><small>'+i[0]+'</small><div data-v="'+i[1]+'" data-s="'+i[2]+'">'+fa.format(i[1])+i[2]+'</div></div>'}).join('');
 el.querySelectorAll('[data-v]').forEach(function(d){var to=+d.dataset.v,t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/600);d.textContent=fa.format(Math.round(to*(1-Math.pow(1-p,3))))+d.dataset.s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
 var ch={},sel='';
@@ -349,7 +349,7 @@ s.veh=veh;return{s:s,days:days,mon:mon,vil:vil,veh:veh}}
 function tableFor(A,src,keys,lf,first,hid,bid,fid){var vk=Object.keys(A.veh),z=vk.length?'':'<td>0</td>';
 $(hid).innerHTML='<tr><th>'+first+'</th><th>هزینه خدمات نهایی</th>'+vk.map(function(v){return'<th>کرایه '+v+'</th>'}).join('')+(vk.length?'':'<th>کرایه ماشین</th>')+'<th>متفرقه</th><th>جمع</th></tr>';
 $(bid).innerHTML=keys.map(function(k){var x=src[k];return'<tr><td>'+lf(x.r)+'</td><td>'+fa.format(x.ac)+'</td>'+vk.map(function(v){return'<td>'+fa.format(x.vr[v]||0)+'</td>'}).join('')+z+'<td>'+fa.format(x.misc)+'</td><td><b>'+fa.format(x.ac+x.rent+x.misc)+'</b></td></tr>'}).join('');
-$(fid).innerHTML=A.s.n?'<tr><td>جمع کل (تومان)</td><td>'+fa.format(A.s.ac)+'</td>'+vk.map(function(v){return'<td>'+fa.format(A.veh[v])+'</td>'}).join('')+z+'<td>'+fa.format(A.s.misc)+'</td><td>'+fa.format(A.s.t)+'</td></tr>':''}
+$(fid).innerHTML=A.s.n?'<tr><td>جمع کل (ریال)</td><td>'+fa.format(A.s.ac)+'</td>'+vk.map(function(v){return'<td>'+fa.format(A.veh[v])+'</td>'}).join('')+z+'<td>'+fa.format(A.s.misc)+'</td><td>'+fa.format(A.s.t)+'</td></tr>':''}
 function render(){
 try{renderE();renderP()}catch(e){}
 var A=agg(data),s=A.s,vk=Object.keys(A.veh);
@@ -434,7 +434,7 @@ var PK={c:'👥 به همکار',e:'🛠 حساب هزینه وسایل',d:'🧴
 function fcost(){if(fo!==null)return fo;var t=0;data.forEach(function(r){if(r.pay)t+=r.ac});return t}
 function esum(){var t=0;eq.forEach(function(x){t+=x.a});return t}
 function pdsum(){var t=0;pl.forEach(function(x){if(x.k=='d'||x.k=='e')t+=x.a});return t}
-function renderK(){var t=esum();$('ke').style.display=eq.length?'none':'block';$('kb').innerHTML=eq.map(function(x,i){return'<tr><td>'+esc(x.t||'—')+'</td><td><b>'+fa.format(x.a)+'</b></td><td><button class="x" onclick="dK('+i+')">🗑</button></td></tr>'}).join('');$('kf').innerHTML=eq.length?'<tr><td>جمع کل (تومان)</td><td>'+fa.format(t)+'</td><td></td></tr>':'';$('kst').textContent=fa.format(t)+' تومان'}
+function renderK(){var t=esum();$('ke').style.display=eq.length?'none':'block';$('kb').innerHTML=eq.map(function(x,i){return'<tr><td>'+esc(x.t||'—')+'</td><td><b>'+fa.format(x.a)+'</b></td><td><button class="x" onclick="dK('+i+')">🗑</button></td></tr>'}).join('');$('kf').innerHTML=eq.length?'<tr><td>جمع کل (ریال)</td><td>'+fa.format(t)+'</td><td></td></tr>':'';$('kst').textContent=fa.format(t)+' ریال'}
 window.dK=function(i){delRow('hesab_equip',eq.splice(i,1)[0]);saveL();renderL()};
 $('ka').oninput=function(){$('w_ka').textContent=words(+this.value||0)};
 $('kadd').onclick=function(){var d=$('kd').value.trim(),a=+$('ka').value||0,m=$('km');if(!d){m.textContent='شرح خرید را وارد کنید.';return}if(a<=0){m.textContent='مبلغ را وارد کنید.';return}m.textContent='';eq.push({t:d,a:a});$('kd').value='';$('ka').value='';$('w_ka').textContent='';saveL();renderL()};
@@ -443,8 +443,8 @@ if(lo||!rem())return;if(fo===null)window.SB.from('hesab_kv').delete().eq('key','
 function cards(a){return a.map(function(i){return'<div class="k"><small>'+i[0]+'</small><div>'+T(i[1])+'</div></div>'}).join('')}
 function renderE(){var f=fcost(),auto=0,np=0;data.forEach(function(r){if(r.pay){auto+=r.ac;np++}});
 if(document.activeElement!==$('fo'))$('fo').value=Math.round(f);
-$('w_fo').textContent=words(f);$('fa').value=fa.format(Math.round(auto))+' تومان';
-$('fm').textContent=(fo!==null?'مقدار دستی ثبت‌شده است':'خودکار از رکوردهای واریزشده')+' — '+fa.format(np)+' رکورد واریزشده از '+fa.format(data.length);var n=dn>0?dn:0;var kt=esum(),kp=pdsum(),kv=kt-kp,bs=f-kv;$('kt').value=fa.format(Math.round(kt))+' تومان';$('w_kt').textContent=words(kt);$('kp').value=fa.format(Math.round(kp))+' تومان';$('w_kp').textContent=words(kp);$('kv').value=fa.format(Math.round(kv))+' تومان';$('w_kv').textContent=(kv<0?'منفی ':'')+words(Math.abs(kv));$('dvb').value=fa.format(Math.round(bs))+' تومان';$('w_dvb').textContent=(bs<0?'منفی ':'')+words(Math.abs(bs));$('shr').value=n?fa.format(Math.round(bs/n))+' تومان':'';$('w_shr').textContent=n?(bs<0?'منفی ':'')+words(Math.abs(bs/n)):'';if(document.activeElement!==$('dvn'))$('dvn').value=dn||'';renderK()}
+$('w_fo').textContent=words(f);$('fa').value=fa.format(Math.round(auto))+' ریال';
+$('fm').textContent=(fo!==null?'مقدار دستی ثبت‌شده است':'خودکار از رکوردهای واریزشده')+' — '+fa.format(np)+' رکورد واریزشده از '+fa.format(data.length);var n=dn>0?dn:0;var kt=esum(),kp=pdsum(),kv=kt-kp,bs=f-kv;$('kt').value=fa.format(Math.round(kt))+' ریال';$('w_kt').textContent=words(kt);$('kp').value=fa.format(Math.round(kp))+' ریال';$('w_kp').textContent=words(kp);$('kv').value=fa.format(Math.round(kv))+' ریال';$('w_kv').textContent=(kv<0?'منفی ':'')+words(Math.abs(kv));$('dvb').value=fa.format(Math.round(bs))+' ریال';$('w_dvb').textContent=(bs<0?'منفی ':'')+words(Math.abs(bs));$('shr').value=n?fa.format(Math.round(bs/n))+' ریال':'';$('w_shr').textContent=n?(bs<0?'منفی ':'')+words(Math.abs(bs/n)):'';if(document.activeElement!==$('dvn'))$('dvn').value=dn||'';renderK()}
 window.dE=function(i){};
 $('fo').oninput=function(){$('w_fo').textContent=words(+this.value||0)};
 $('fs').onclick=function(){var v=+$('fo').value;if(!(v>=0))return;fo=v;saveFo();renderE();renderP()};
@@ -458,7 +458,7 @@ $('pe').style.display=pl.length?'none':'block';
 $('ps').innerHTML=cards([['🧮 هزینه خدمات نهایی',f],['👥 واریز به همکار',by.c],['🧴 واریز به حساب مواد شوینده',by.d]].concat(by.e?[['🛠 واریز به حساب هزینه وسایل (قبلی)',by.e]]:[],[['✅ مانده هزینه خدمات نهایی',f-t]]));
 var o=pl.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return pd(b.x)<pd(a.x)?-1:1});
 $('pb').innerHTML=o.map(function(q){var x=q.x;return'<tr><td>'+fd(x)+'</td><td>'+PK[x.k||'c']+'</td><td>'+esc(x.n)+'</td><td dir="ltr">'+mask(x.c)+'</td><td><b>'+fa.format(x.a)+'</b></td><td dir="ltr">'+esc(x.r||'—')+'</td><td><button class="x" onclick="dP('+q.i+')">🗑</button></td></tr>'}).join('');
-$('pf').innerHTML=pl.length?'<tr><td>جمع کل (تومان)</td><td></td><td></td><td></td><td>'+fa.format(t)+'</td><td></td><td></td></tr>':''}
+$('pf').innerHTML=pl.length?'<tr><td>جمع کل (ریال)</td><td></td><td></td><td></td><td>'+fa.format(t)+'</td><td></td><td></td></tr>':''}
 document.querySelectorAll('#ptp button').forEach(function(b){b.onclick=function(){pkind=b.dataset.k;document.querySelectorAll('#ptp button').forEach(function(x){x.classList.toggle('on',x===b)});$('pnl').textContent={c:'نام و نام خانوادگی همکار',e:'نام صاحب حساب هزینه وسایل',d:'نام صاحب حساب مواد شوینده'}[pkind]}});
 renderL();
 var edi=-1;
@@ -511,7 +511,7 @@ function cSv(){esi=-1;autoP=true;['sv_t','sv_q','sv_p'].forEach(function(i){$(i)
 function renderS(){var t=0,by={};
 $('sv_c').textContent='('+fa.format(sv.length)+')';$('sv_e').style.display=sv.length?'none':'block';
 $('sv_b').innerHTML=sv.map(function(x,i){t+=x.a;by[x.u]=(by[x.u]||0)+x.a;return'<tr><td>'+fa.format(i+1)+'</td><td>'+esc(x.t)+'</td><td>'+esc(x.u)+'</td><td>'+fa.format(x.q)+'</td><td>'+fa.format(x.p)+'</td><td><b>'+fa.format(x.a)+'</b></td><td><button class="bt" title="ویرایش" onclick="edS('+i+')">✏️</button><button class="x" onclick="dS('+i+')">🗑</button></td></tr>'}).join('');
-$('sv_f').innerHTML=sv.length?'<tr><td>جمع کل (تومان)</td><td></td><td></td><td></td><td></td><td>'+fa.format(t)+'</td><td></td></tr>':'';
+$('sv_f').innerHTML=sv.length?'<tr><td>جمع کل (ریال)</td><td></td><td></td><td></td><td></td><td>'+fa.format(t)+'</td><td></td></tr>':'';
 $('sv_k').innerHTML=sv.length?cards([['💰 جمع کل خدمات',t]].concat(Object.keys(by).map(function(u){return['🛎 جمع خدمات بر حسب «'+u+'»',by[u]]}))):'';
 $('sv_dl').innerHTML=uniq(sv.map(function(x){return x.t})).map(function(v){return'<option value="'+esc(v)+'">'}).join('');fillSvc($('svt').value,$('svu').value);if(!(edi>=0))svcPrice()}
 window.dS=function(i){delRow('hesab_services',sv.splice(i,1)[0]);if(esi==i)cSv();else if(esi>i)esi--;saveL();renderS()};
