@@ -136,6 +136,7 @@ header{position:relative}
 <button data-t="t2">📊 گزارش</button>
 <button data-t="t3">📈 داشبورد</button>
 <button data-t="te">🧮 هزینه نهایی</button>
+<button data-t="tk">🛒 خرید مواد شوینده و وسایل</button>
 <button data-t="tp">💸 واریز به همکار</button>
 <button data-t="ts">🛎 نوع خدمات</button>
 <button data-t="tv">🏪 مشخصات فروشنده</button>
@@ -184,9 +185,22 @@ header{position:relative}
 <div class="grid"><div><label>هزینه خدمات نهایی (تومان)</label><input id="fo" type="number" min="0" inputmode="numeric"><div class="wd" id="w_fo"></div><div class="wd" id="fm" style="color:var(--mut)"></div></div>
 <div><label>مجموع خودکار رکوردهای واریزشده (سبز)</label><input id="fa" readonly></div></div>
 <div class="row"><button class="btn" id="fs">✅ ثبت هزینه خدمات نهایی</button><button class="btn g" id="fr">بازگشت به مجموع خودکار</button></div></div>
+<div class="card"><h3>🛒 خرید مواد شوینده و وسایل مورد نیاز</h3>
+<div class="grid"><div><label>مجموع خرید مواد شوینده و وسایل (از تب «خرید مواد شوینده و وسایل»)</label><input id="kt" readonly><div class="wd" id="w_kt"></div></div>
+<div><label>مجموع خودکار واریزی‌ها به حساب مواد شوینده</label><input id="kp" readonly><div class="wd" id="w_kp"></div></div>
+<div style="grid-column:1/-1"><label>✅ هزینه موجود (مجموع خرید − مجموع واریزی‌ها)</label><input id="kv" readonly style="font-weight:700"><div class="wd" id="w_kv"></div></div></div></div>
 <div class="card"><h3>➗ سهم واریزی از هزینه نهایی</h3>
 <div class="grid"><div><label>عدد تقسیم (هر عددی، مثلاً تعداد نفرات)</label><input id="dvn" type="number" min="0" step="any" inputmode="decimal"></div>
-<div><label>سهم واریزی (هزینه نهایی ÷ عدد)</label><input id="shr" readonly><div class="wd" id="w_shr"></div></div></div></div>
+<div><label>مبلغ قابل تقسیم (هزینه نهایی − هزینه موجود)</label><input id="dvb" readonly><div class="wd" id="w_dvb"></div></div>
+<div><label>سهم واریزی (مبلغ قابل تقسیم ÷ عدد)</label><input id="shr" readonly><div class="wd" id="w_shr"></div></div></div></div>
+</section>
+<section id="tk">
+<div class="card"><h3>🛒 خرید مواد شوینده و وسایل مورد نیاز</h3>
+<div class="grid"><div><label>شرح (مثلاً: شامپو فرش، برس، پمپ)</label><input id="kd"></div>
+<div><label>مبلغ خرید (تومان)</label><input id="ka" type="number" min="0" inputmode="numeric"><div class="wd" id="w_ka"></div></div></div>
+<div class="row"><button class="btn" id="kadd">➕ افزودن خرید</button></div><div class="wd" id="km"></div></div>
+<div class="card"><h3>لیست خریدها</h3><div class="tw"><table><thead><tr><th>شرح</th><th>مبلغ (تومان)</th><th></th></tr></thead><tbody id="kb"></tbody><tfoot id="kf"></tfoot></table></div><div id="ke" class="empty">هنوز خریدی ثبت نشده است.</div>
+<div class="tot"><span>مجموع خرید</span><b id="kst">۰ تومان</b></div></div>
 </section>
 <section id="tp">
 <div class="card"><h3>💸 ثبت واریز</h3><div class="seg" id="ptp"><button class="on" data-k="c">👥 به همکار</button><button data-k="d">🧴 حساب مواد شوینده</button></div>
@@ -419,13 +433,18 @@ m.textContent='';pl.push({k:pkind,n:n,c:c,a:a,y:+$('pd_y').value,m:+$('pd_m').va
 var PK={c:'👥 به همکار',e:'🛠 حساب هزینه وسایل',d:'🧴 حساب مواد شوینده'},pkind='c';
 function fcost(){if(fo!==null)return fo;var t=0;data.forEach(function(r){if(r.pay)t+=r.ac});return t}
 function esum(){var t=0;eq.forEach(function(x){t+=x.a});return t}
+function pdsum(){var t=0;pl.forEach(function(x){if(x.k=='d'||x.k=='e')t+=x.a});return t}
+function renderK(){var t=esum();$('ke').style.display=eq.length?'none':'block';$('kb').innerHTML=eq.map(function(x,i){return'<tr><td>'+esc(x.t||'—')+'</td><td><b>'+fa.format(x.a)+'</b></td><td><button class="x" onclick="dK('+i+')">🗑</button></td></tr>'}).join('');$('kf').innerHTML=eq.length?'<tr><td>جمع کل (تومان)</td><td>'+fa.format(t)+'</td><td></td></tr>':'';$('kst').textContent=fa.format(t)+' تومان'}
+window.dK=function(i){delRow('hesab_equip',eq.splice(i,1)[0]);saveL();renderL()};
+$('ka').oninput=function(){$('w_ka').textContent=words(+this.value||0)};
+$('kadd').onclick=function(){var d=$('kd').value.trim(),a=+$('ka').value||0,m=$('km');if(!d){m.textContent='شرح خرید را وارد کنید.';return}if(a<=0){m.textContent='مبلغ را وارد کنید.';return}m.textContent='';eq.push({t:d,a:a});$('kd').value='';$('ka').value='';$('w_ka').textContent='';saveL();renderL()};
 function saveFo(lo){try{if(fo===null)localStorage.removeItem('hesab_fo');else localStorage.setItem('hesab_fo',String(fo))}catch(e){}
 if(lo||!rem())return;if(fo===null)window.SB.from('hesab_kv').delete().eq('key','fo').then(function(){});else window.SB.from('hesab_kv').upsert({key:'fo',value:String(fo)},{onConflict:'user_id,key'}).then(function(){})}
 function cards(a){return a.map(function(i){return'<div class="k"><small>'+i[0]+'</small><div>'+T(i[1])+'</div></div>'}).join('')}
 function renderE(){var f=fcost(),auto=0,np=0;data.forEach(function(r){if(r.pay){auto+=r.ac;np++}});
 if(document.activeElement!==$('fo'))$('fo').value=Math.round(f);
 $('w_fo').textContent=words(f);$('fa').value=fa.format(Math.round(auto))+' تومان';
-$('fm').textContent=(fo!==null?'مقدار دستی ثبت‌شده است':'خودکار از رکوردهای واریزشده')+' — '+fa.format(np)+' رکورد واریزشده از '+fa.format(data.length);var n=dn>0?dn:0;$('shr').value=n?fa.format(Math.round(f/n))+' تومان':'';$('w_shr').textContent=n?words(f/n):'';if(document.activeElement!==$('dvn'))$('dvn').value=dn||''}
+$('fm').textContent=(fo!==null?'مقدار دستی ثبت‌شده است':'خودکار از رکوردهای واریزشده')+' — '+fa.format(np)+' رکورد واریزشده از '+fa.format(data.length);var n=dn>0?dn:0;var kt=esum(),kp=pdsum(),kv=kt-kp,bs=f-kv;$('kt').value=fa.format(Math.round(kt))+' تومان';$('w_kt').textContent=words(kt);$('kp').value=fa.format(Math.round(kp))+' تومان';$('w_kp').textContent=words(kp);$('kv').value=fa.format(Math.round(kv))+' تومان';$('w_kv').textContent=(kv<0?'منفی ':'')+words(Math.abs(kv));$('dvb').value=fa.format(Math.round(bs))+' تومان';$('w_dvb').textContent=(bs<0?'منفی ':'')+words(Math.abs(bs));$('shr').value=n?fa.format(Math.round(bs/n))+' تومان':'';$('w_shr').textContent=n?(bs<0?'منفی ':'')+words(Math.abs(bs/n)):'';if(document.activeElement!==$('dvn'))$('dvn').value=dn||'';renderK()}
 window.dE=function(i){};
 $('fo').oninput=function(){$('w_fo').textContent=words(+this.value||0)};
 $('fs').onclick=function(){var v=+$('fo').value;if(!(v>=0))return;fo=v;saveFo();renderE();renderP()};
