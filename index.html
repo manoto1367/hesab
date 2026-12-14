@@ -174,11 +174,12 @@ header{position:relative}
 <div><label>کرایه ماشین (ریال)</label><input id="rent" type="number" min="0" inputmode="numeric"><div class="wd" id="w_rent"></div></div>
 <div><label>نوع ماشین</label><input id="veh" list="vl" placeholder="نوع ماشین را وارد کنید"><datalist id="vl"></datalist></div>
 <div><label>هزینه‌های متفرقه (ریال)</label><input id="misc" type="number" min="0" inputmode="numeric"><div class="wd" id="w_misc"></div></div>
+<div><label>🏷 تخفیف این نفر (ریال) — از جمع کم می‌شود</label><input id="disc" type="number" min="0" inputmode="numeric"><div class="wd" id="w_disc"></div></div>
 </div>
 <div class="tot"><span>جمع کل این رکورد</span><b id="sum">۰ ریال</b></div>
 <div class="row"><button class="btn" id="add">➕ افزودن</button><button class="btn g" id="cn" style="display:none">انصراف از ویرایش</button><button class="btn g" id="demo">نمونه داده</button><button class="btn g" id="clr">پاک‌کردن همه</button></div>
 </div>
-<div class="card"><h3>رکوردهای ثبت‌شده</h3><div class="tw"><table><thead><tr><th>تاریخ</th><th>نام و نام خانوادگی</th><th>روستا</th><th>خدمات</th><th>قیمت نهایی</th><th>کرایه</th><th>ماشین</th><th>متفرقه</th><th>جمع</th><th>واریز</th><th></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div><div id="e1" class="empty">هنوز رکوردی ثبت نشده است.</div></div>
+<div class="card"><h3>رکوردهای ثبت‌شده</h3><div class="tw"><table><thead><tr><th>تاریخ</th><th>نام و نام خانوادگی</th><th>روستا</th><th>خدمات</th><th>قیمت نهایی</th><th>کرایه</th><th>ماشین</th><th>متفرقه</th><th>تخفیف</th><th>جمع</th><th>واریز</th><th></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div><div id="e1" class="empty">هنوز رکوردی ثبت نشده است.</div></div>
 </section>
 <section id="te">
 <div class="card"><h3>🧮 هزینه خدمات نهایی</h3>
@@ -288,8 +289,8 @@ function save(){try{localStorage.setItem('hesab',JSON.stringify(data))}catch(e){
 var DEF_URL='https://tdkadbumjmlxmedvhnqm.supabase.co',DEF_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRka2FkYnVtam1seG1lZHZobnFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0OTA0MzcsImV4cCI6MjExMTA2NjQzN30.uNkl_5bHXR35fgl9h2TKoGvXyhqZqerFZ9ueGjrV-eY',SB_URL=DEF_URL,SB_KEY=DEF_KEY;
 var SB=(window.supabase&&SB_URL&&SB_KEY)?window.supabase.createClient(SB_URL,SB_KEY):null,user=null;
 function msg(t){$('lm').textContent=t}
-function toRow(r){return{y:r.y,m:r.m,d:r.d,village:r.v,area:r.a,unit_price:r.up||0,area_cost:r.ac,rent:r.rent,vehicle:r.veh,person:r.n||'',service:r.st||'',unit:r.su||'',items:r.items||[],paid:!!r.pay,misc:r.misc}}
-function fromRow(x){return{id:x.id,y:x.y,m:x.m,d:x.d,v:x.village,a:+x.area,up:+x.unit_price,ac:+x.area_cost,rent:+x.rent,veh:x.vehicle,n:x.person||'',st:x.service||'',su:x.unit||'',items:x.items||[],pay:!!x.paid,misc:+x.misc}}
+function toRow(r){var o={y:r.y,m:r.m,d:r.d,village:r.v,area:r.a,unit_price:r.up||0,area_cost:r.ac,rent:r.rent,vehicle:r.veh,person:r.n||'',service:r.st||'',unit:r.su||'',items:r.items||[],paid:!!r.pay,misc:r.misc,discount:r.disc||0};return o}
+function fromRow(x){return{id:x.id,y:x.y,m:x.m,d:x.d,v:x.village,a:+x.area,up:+x.unit_price,ac:+x.area_cost,rent:+x.rent,veh:x.vehicle,n:x.person||'',st:x.service||'',su:x.unit||'',items:x.items||[],pay:!!x.paid,misc:+x.misc,disc:+x.discount||0}}
 function syncNew(){if(!SB||!user)return Promise.resolve();var p=data.filter(function(r){return!r.id});if(!p.length)return Promise.resolve();return SB.from('hesab_records').insert(p.map(toRow)).select().then(function(res){if(res.error){msg('خطا در ذخیره: '+res.error.message);return}res.data.forEach(function(x,i){p[i].id=x.id})})}
 function loadRemote(){return SB.from('hesab_records').select('*').order('created_at').then(function(res){if(res.error){msg('خطا در بارگذاری: '+res.error.message);return}data=res.data.map(fromRow);render();loadLists()})}
 function T(n){return fa.format(Math.round(n))+' ریال'}
@@ -300,8 +301,8 @@ var U=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','ن�
 U[18]='هیجده';
 function w3(n){var r=[],h=Math.floor(n/100),t=n%100;if(h)r.push(HH[h]);if(t){if(t<20)r.push(U[t]);else r.push(TN[Math.floor(t/10)]+(t%10?' و '+U[t%10]:''))}return r.join(' و ')}
 function words(n){n=Math.round(n);if(!n)return'';var p=[],i=0;while(n>0&&i<SC.length){var x=n%1000;if(x)p.unshift(w3(x)+(SC[i]?' '+SC[i]:''));n=Math.floor(n/1000);i++}return p.join(' و ')+' ریال'}
-function calc(){var f=$('svt').value?N('area')*N('ac'):0,lt=0;lines.forEach(function(x){lt+=x.t});$('fc').value=fa.format(f);$('sum').textContent=T(lt+f+N('rent')+N('misc'));['ac','rent','misc'].forEach(function(i){$('w_'+i).textContent=words(N(i))});$('w_fc').textContent=words(f)}
-['area','ac','rent','misc'].forEach(function(i){$(i).oninput=calc});
+function calc(){var f=$('svt').value?N('area')*N('ac'):0,lt=0;lines.forEach(function(x){lt+=x.t});$('fc').value=fa.format(f);$('sum').textContent=T(lt+f+N('rent')+N('misc')-N('disc'));['ac','rent','misc','disc'].forEach(function(i){$('w_'+i).textContent=words(N(i))});$('w_fc').textContent=words(f)}
+['area','ac','rent','misc','disc'].forEach(function(i){$(i).oninput=calc});
 function recLines(r){return(r.items&&r.items.length)?r.items:[{st:r.st||'متراژ',su:r.su||(r.st?'':'متر'),q:r.a,p:r.up||(r.a?Math.round(r.ac/r.a):0),t:r.ac}]}
 window.prI=function(i){var r=data[i];if(!r)return;var L=recLines(r),tot=tt(r),f=function(n){return fa.format(Math.round(n))}
 var rows=L.map(function(x,k){return'<tr><td>'+f(k+1)+'</td><td class="l">'+esc(x.st)+'</td><td>'+esc(x.su||'')+'</td><td>'+fa.format(x.q)+'</td><td>'+f(x.p)+'</td><td>'+f(x.t)+'</td></tr>'}).join('');
@@ -314,7 +315,7 @@ var h='<div class="iv-np"><button onclick="window.print()">🖨 چاپ</button><
 +'<div class="iv-bar">مشخصات فروشنده</div><div class="iv-box"><div><b>نام فروشنده: </b>'+ed(sdr.n)+'</div><div><b>شماره تماس: </b>'+ed(sdr.p)+'</div><div class="iv-f"><b>نشانی: </b>'+ed(sdr.a)+'</div></div>'
 +'<div class="iv-bar">مشخصات خریدار</div><div class="iv-box"><div><b>نام و نام خانوادگی: </b>'+esc(r.n||'—')+'</div><div><b>روستا: </b>'+esc(r.v)+'</div><div><b>وضعیت پرداخت: </b>'+(r.pay?'پرداخت شده':'پرداخت نشده')+'</div></div>'
 +'<div class="iv-bar">مشخصات کالا یا خدمات مورد معامله</div><div class="iv-tw2"><table><thead><tr><th style="width:44px">ردیف</th><th>شرح خدمات</th><th>واحد</th><th>تعداد</th><th>مبلغ واحد (ریال)</th><th>مبلغ کل (ریال)</th></tr></thead><tbody>'+rows+'</tbody>'
-+'<tfoot><tr><td colspan="5">جمع خدمات</td><td>'+f(r.ac)+'</td></tr><tr><td colspan="5">کرایه ماشین</td><td>'+f(r.rent)+'</td></tr><tr><td colspan="5">هزینه‌های متفرقه</td><td>'+f(r.misc)+'</td></tr><tr class="iv-g"><td colspan="5">جمع کل قابل پرداخت (ریال)</td><td>'+f(tot)+'</td></tr></tfoot></table></div>'
++'<tfoot><tr><td colspan="5">جمع خدمات</td><td>'+f(r.ac)+'</td></tr><tr><td colspan="5">کرایه ماشین</td><td>'+f(r.rent)+'</td></tr><tr><td colspan="5">هزینه‌های متفرقه</td><td>'+f(r.misc)+'</td></tr>'+(r.disc?'<tr><td colspan="5">تخفیف</td><td>- '+f(r.disc)+'</td></tr>':'')+'<tr class="iv-g"><td colspan="5">جمع کل قابل پرداخت (ریال)</td><td>'+f(tot)+'</td></tr></tfoot></table></div>'
 +'<div class="iv-bx"><b>مبلغ به حروف: </b>'+words(tot)+'</div><div class="iv-bx iv-tall"><b>توضیحات: </b></div>'+bkh
 +'<div class="iv-sg"><div>مهر و امضای فروشنده</div><div>امضای خریدار</div></div></div>';
 var o=document.getElementById('invov');if(!o){o=document.createElement('div');o.id='invov';document.body.appendChild(o)}
@@ -327,13 +328,13 @@ window.dL=function(i){lines.splice(i,1);renderLines()};
 $('sl_add').onclick=function(){var l=curLine();if(!l){$('svt').focus();return}lines.push(l);fillSvc('');$('area').value='';svcPrice();renderLines()};
 $('add').onclick=function(){var v=$('vil').value.trim();if(!v){$('vil').focus();return}var l=curLine();if(l)lines.push(l);if(!lines.length){$('svt').focus();return}
 var ac=0,qa=0;lines.forEach(function(x){ac+=x.t;qa+=x.q});
-var o=({y:+$('y').value,m:+$('m').value,d:+$('d').value,n:$('nm').value.trim(),st:lines.map(function(x){return x.st}).join('، '),su:'',items:lines.slice(),v:v,a:qa,up:qa?Math.round(ac/qa):0,ac:ac,rent:N('rent'),veh:$('veh').value.trim()||'نامشخص',misc:N('misc')});edSave(o);
-save();['nm','vil','area','ac','rent','veh','misc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();render()};
+var o=({y:+$('y').value,m:+$('m').value,d:+$('d').value,n:$('nm').value.trim(),st:lines.map(function(x){return x.st}).join('، '),su:'',items:lines.slice(),v:v,a:qa,up:qa?Math.round(ac/qa):0,ac:ac,rent:N('rent'),veh:$('veh').value.trim()||'نامشخص',misc:N('misc'),disc:N('disc')});edSave(o);
+save();['nm','vil','area','ac','rent','veh','misc','disc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();render()};
 $('clr').onclick=function(){if(data.length&&confirm('همه رکوردها پاک شود؟')){if(SB&&user)SB.from('hesab_records').delete().eq('user_id',user.id).then(function(){});data=[];save();render()}};
 $('demo').onclick=function(){var vs=['ده‌نو','گلستان','سرچشمه','بیدآباد'],vh=['نیسان','وانت','کامیون'];for(var i=0;i<12;i++){var a=40+Math.floor(Math.random()*160);data.push({y:J[0],m:J[1],d:Math.max(1,J[2]-Math.floor(i/2)),v:vs[i%4],a:a,up:45000,ac:a*45000,rent:(1+i%3)*600000,veh:vh[i%3],misc:Math.floor(Math.random()*8)*100000})}save();render()};
-function tt(r){return r.ac+r.rent+r.misc}
+function tt(r){return r.ac+r.rent+r.misc-(r.disc||0)}
 function vr(s){var k=Object.keys(s.veh||{});return k.length?k.map(function(x){return['🚚 کرایه '+x,s.veh[x],' ریال']}):[['🚚 کرایه ماشین',0,' ریال']]}
-function kp(el,A){var s=A.s,it=[['🧱 هزینه خدمات نهایی',s.ac,' ریال']].concat(vr(s),[['🧾 متفرقه',s.misc,' ریال'],['💰 جمع کل',s.t,' ریال'],['📐 مقدار کل خدمات',s.a,''],['🗂 تعداد رکورد',s.n,'']]);
+function kp(el,A){var s=A.s,it=[['🧱 هزینه خدمات نهایی',s.ac,' ریال']].concat(vr(s),[['🧾 متفرقه',s.misc,' ریال'],['🏷 تخفیف‌ها',s.disc,' ریال'],['💰 جمع کل',s.t,' ریال'],['📐 مقدار کل خدمات',s.a,''],['🗂 تعداد رکورد',s.n,'']]);
 el.innerHTML=it.map(function(i){return'<div class="k"><small>'+i[0]+'</small><div data-v="'+i[1]+'" data-s="'+i[2]+'">'+fa.format(i[1])+i[2]+'</div></div>'}).join('');
 el.querySelectorAll('[data-v]').forEach(function(d){var to=+d.dataset.v,t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/600);d.textContent=fa.format(Math.round(to*(1-Math.pow(1-p,3))))+d.dataset.s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
 var ch={},sel='';
@@ -341,22 +342,22 @@ function mk(id,cfg){if(ch[id])ch[id].destroy();ch[id]=new Chart($(id),cfg)}
 function mkey(r){return r.y+'/'+('0'+r.m).slice(-2)}
 function fmo(r){return MN[r.m-1]+' '+P(r.y)}
 function gr(id,a,b){var g=$(id).getContext('2d').createLinearGradient(0,0,0,260);g.addColorStop(0,a);g.addColorStop(1,b);return g}
-function agg(L){var s={ac:0,rent:0,misc:0,t:0,a:0,n:L.length},days={},mon={},vil={},veh={};
-L.forEach(function(r){var c=tt(r);s.ac+=r.ac;s.rent+=r.rent;s.misc+=r.misc;s.t+=c;s.a+=r.a;
-[[days,pd(r)],[mon,mkey(r)]].forEach(function(p){var o=p[0][p[1]]=p[0][p[1]]||{r:r,ac:0,rent:0,misc:0,a:0,vr:{}};o.ac+=r.ac;o.rent+=r.rent;o.misc+=r.misc;o.a+=r.a;o.vr[r.veh]=(o.vr[r.veh]||0)+r.rent});
+function agg(L){var s={ac:0,rent:0,misc:0,disc:0,t:0,a:0,n:L.length},days={},mon={},vil={},veh={};
+L.forEach(function(r){var c=tt(r);s.ac+=r.ac;s.rent+=r.rent;s.misc+=r.misc;s.disc+=(r.disc||0);s.t+=c;s.a+=r.a;
+[[days,pd(r)],[mon,mkey(r)]].forEach(function(p){var o=p[0][p[1]]=p[0][p[1]]||{r:r,ac:0,rent:0,misc:0,disc:0,a:0,vr:{}};o.ac+=r.ac;o.rent+=r.rent;o.misc+=r.misc;o.disc+=(r.disc||0);o.a+=r.a;o.vr[r.veh]=(o.vr[r.veh]||0)+r.rent});
 vil[r.v]=(vil[r.v]||0)+c;veh[r.veh]=(veh[r.veh]||0)+r.rent});
 s.veh=veh;return{s:s,days:days,mon:mon,vil:vil,veh:veh}}
 function tableFor(A,src,keys,lf,first,hid,bid,fid){var vk=Object.keys(A.veh),z=vk.length?'':'<td>0</td>';
 $(hid).innerHTML='<tr><th>'+first+'</th><th>هزینه خدمات نهایی</th>'+vk.map(function(v){return'<th>کرایه '+v+'</th>'}).join('')+(vk.length?'':'<th>کرایه ماشین</th>')+'<th>متفرقه</th><th>جمع</th></tr>';
-$(bid).innerHTML=keys.map(function(k){var x=src[k];return'<tr><td>'+lf(x.r)+'</td><td>'+fa.format(x.ac)+'</td>'+vk.map(function(v){return'<td>'+fa.format(x.vr[v]||0)+'</td>'}).join('')+z+'<td>'+fa.format(x.misc)+'</td><td><b>'+fa.format(x.ac+x.rent+x.misc)+'</b></td></tr>'}).join('');
+$(bid).innerHTML=keys.map(function(k){var x=src[k];return'<tr><td>'+lf(x.r)+'</td><td>'+fa.format(x.ac)+'</td>'+vk.map(function(v){return'<td>'+fa.format(x.vr[v]||0)+'</td>'}).join('')+z+'<td>'+fa.format(x.misc)+'</td><td><b>'+fa.format(x.ac+x.rent+x.misc-x.disc)+'</b></td></tr>'}).join('');
 $(fid).innerHTML=A.s.n?'<tr><td>جمع کل (ریال)</td><td>'+fa.format(A.s.ac)+'</td>'+vk.map(function(v){return'<td>'+fa.format(A.veh[v])+'</td>'}).join('')+z+'<td>'+fa.format(A.s.misc)+'</td><td>'+fa.format(A.s.t)+'</td></tr>':''}
 function render(){
 try{renderE();renderP()}catch(e){}
 var A=agg(data),s=A.s,vk=Object.keys(A.veh);
 $('e1').style.display=data.length?'none':'block';$('e2').style.display=data.length?'none':'block';
 var srt=data.map(function(r,i){return{r:r,i:i}}).sort(function(a,b){return pd(b.r)<pd(a.r)?-1:1});
-$('tb').innerHTML=srt.map(function(o){var r=o.r;return'<tr><td>'+fd(r)+'</td><td>'+esc(r.n||'—')+'</td><td>'+esc(r.v)+'</td><td style="text-align:right;white-space:nowrap">'+svcText(r)+'</td><td>'+fa.format(r.ac)+'</td><td>'+fa.format(r.rent)+'</td><td>'+r.veh+'</td><td>'+fa.format(r.misc)+'</td><td><b>'+fa.format(tt(r))+'</b></td><td><button class="py '+(r.pay?'ok':'no')+'" onclick="pyT('+o.i+')">'+(r.pay?'✔ واریز انجام شد':'✖ واریز نشده')+'</button></td><td><button class="bt" title="چاپ فاکتور" onclick="prI('+o.i+')">🖨</button><button class="bt" title="ویرایش" onclick="edR('+o.i+')">✏️</button><button class="x" onclick="del('+o.i+')">🗑</button></td></tr>'}).join('');
-$('tf').innerHTML=data.length?'<tr><td>جمع کل</td><td></td><td></td><td></td><td>'+fa.format(s.ac)+'</td><td>'+fa.format(s.rent)+'</td><td></td><td>'+fa.format(s.misc)+'</td><td>'+fa.format(s.t)+'</td><td></td><td></td></tr>':'';
+$('tb').innerHTML=srt.map(function(o){var r=o.r;return'<tr><td>'+fd(r)+'</td><td>'+esc(r.n||'—')+'</td><td>'+esc(r.v)+'</td><td style="text-align:right;white-space:nowrap">'+svcText(r)+'</td><td>'+fa.format(r.ac)+'</td><td>'+fa.format(r.rent)+'</td><td>'+r.veh+'</td><td>'+fa.format(r.misc)+'</td><td>'+(r.disc?fa.format(r.disc):'—')+'</td><td><b>'+fa.format(tt(r))+'</b></td><td><button class="py '+(r.pay?'ok':'no')+'" onclick="pyT('+o.i+')">'+(r.pay?'✔ واریز انجام شد':'✖ واریز نشده')+'</button></td><td><button class="bt" title="چاپ فاکتور" onclick="prI('+o.i+')">🖨</button><button class="bt" title="ویرایش" onclick="edR('+o.i+')">✏️</button><button class="x" onclick="del('+o.i+')">🗑</button></td></tr>'}).join('');
+$('tf').innerHTML=data.length?'<tr><td>جمع کل</td><td></td><td></td><td></td><td>'+fa.format(s.ac)+'</td><td>'+fa.format(s.rent)+'</td><td></td><td>'+fa.format(s.misc)+'</td><td>'+fa.format(s.disc)+'</td><td>'+fa.format(s.t)+'</td><td></td><td></td></tr>':'';
 $('vl').innerHTML=vk.map(function(k){return'<option>'+k+'</option>'}).join('');
 var dk=Object.keys(A.days).sort(),mo=Object.keys(A.mon).sort();
 tableFor(A,A.days,dk,fd,'تاریخ','dh','dt','df');tableFor(A,A.mon,mo,fmo,'ماه','mh','mt','mfo');kp($('kp2'),A);
@@ -364,7 +365,7 @@ if(sel&&!A.mon[sel])sel='';
 $('mf').innerHTML='<option value="">همه ماه‌ها</option>'+mo.map(function(k){return'<option value="'+k+'">'+fmo(A.mon[k].r)+'</option>'}).join('');$('mf').value=sel;
 var L=sel?data.filter(function(r){return mkey(r)==sel}):data,D=agg(L),ds=D.s,dv=Object.keys(D.veh),dk2=Object.keys(D.days).sort();
 kp($('kp3'),D);
-var tv=Object.keys(D.vil).sort(function(a,b){return D.vil[b]-D.vil[a]}),dc=function(k){var x=D.days[k];return x.ac+x.rent+x.misc},topd=dk2.slice().sort(function(a,b){return dc(b)-dc(a)})[0];
+var tv=Object.keys(D.vil).sort(function(a,b){return D.vil[b]-D.vil[a]}),dc=function(k){var x=D.days[k];return x.ac+x.rent+x.misc-x.disc},topd=dk2.slice().sort(function(a,b){return dc(b)-dc(a)})[0];
 var ii=[['📊','میانگین هزینه روزانه',dk2.length?T(ds.t/dk2.length):'—'],['🔥','پرهزینه‌ترین روز',topd?fd(D.days[topd].r)+' · '+T(dc(topd)):'—'],['🏡','پرهزینه‌ترین روستا',tv.length?tv[0]+' · '+T(D.vil[tv[0]]):'—'],['📏','میانگین قیمت هر واحد',ds.a?T(ds.ac/ds.a):'—']];
 $('ins').innerHTML=ii.map(function(i){return'<div class="in"><b>'+i[0]+'</b><div><small>'+i[1]+'</small><span>'+i[2]+'</span></div></div>'}).join('');
 var mx=tv.length?D.vil[tv[0]]:1;
@@ -374,7 +375,7 @@ var cs=getComputedStyle(document.documentElement),tc=cs.getPropertyValue('--mut'
 Chart.defaults.font.family='Vazirmatn,Tahoma';Chart.defaults.color=tc;Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.plugins.legend.position='bottom';
 var sc={x:{grid:{color:gc}},y:{grid:{color:gc},beginAtZero:true}},st={x:Object.assign({stacked:true},sc.x),y:Object.assign({stacked:true},sc.y)};
 function stk(Z,keys,vs){return[{label:'خدمات',data:keys.map(function(k){return Z[k].ac}),backgroundColor:pal[0],borderRadius:4}].concat(vs.map(function(v,i){return{label:'کرایه '+v,data:keys.map(function(k){return Z[k].vr[v]||0}),backgroundColor:rp[i%5],borderRadius:4}}),[{label:'متفرقه',data:keys.map(function(k){return Z[k].misc}),backgroundColor:pal[2],borderRadius:4}])}
-mk('c5',{type:'bar',data:{labels:mo.map(function(k){return fmo(A.mon[k].r)}),datasets:stk(A.mon,mo,vk).concat([{type:'line',label:'جمع کل',data:mo.map(function(k){var x=A.mon[k];return x.ac+x.rent+x.misc}),borderColor:'#e9a23b',backgroundColor:'#e9a23b',tension:.35,borderWidth:3,pointRadius:5,stack:'t'}])},options:{maintainAspectRatio:false,scales:st}});
+mk('c5',{type:'bar',data:{labels:mo.map(function(k){return fmo(A.mon[k].r)}),datasets:stk(A.mon,mo,vk).concat([{type:'line',label:'جمع کل',data:mo.map(function(k){var x=A.mon[k];return x.ac+x.rent+x.misc-x.disc}),borderColor:'#e9a23b',backgroundColor:'#e9a23b',tension:.35,borderWidth:3,pointRadius:5,stack:'t'}])},options:{maintainAspectRatio:false,scales:st}});
 mk('c1',{type:'bar',data:{labels:dk2.map(function(k){return fd(D.days[k].r)}),datasets:stk(D.days,dk2,dv)},options:{maintainAspectRatio:false,scales:st}});
 mk('c2',{type:'doughnut',data:{labels:['هزینه خدمات'].concat(dv.map(function(v){return'کرایه '+v}),['متفرقه']),datasets:[{data:[ds.ac].concat(dv.map(function(v){return D.veh[v]}),[ds.misc]),backgroundColor:[pal[0]].concat(dv.map(function(v,i){return rp[i%5]}),[pal[2]]),borderWidth:0}]},options:{maintainAspectRatio:false,cutout:'64%'},plugins:[{id:'ct',afterDraw:function(c){var m=c.getDatasetMeta(0).data[0];if(!m)return;var g=c.ctx;g.save();g.textAlign='center';g.fillStyle=tc;g.font='12px Vazirmatn';g.fillText('جمع کل',m.x,m.y-8);g.fillStyle=txc;g.font='bold 14px Vazirmatn';g.fillText(fa.format(Math.round(ds.t)),m.x,m.y+12);g.restore()}}]});
 mk('c3',{type:'bar',data:{labels:tv,datasets:[{label:'جمع هزینه',data:tv.map(function(k){return D.vil[k]}),backgroundColor:pal[3],borderRadius:8}]},options:{maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:sc}});
@@ -462,9 +463,9 @@ $('pf').innerHTML=pl.length?'<tr><td>جمع کل (ریال)</td><td></td><td></t
 document.querySelectorAll('#ptp button').forEach(function(b){b.onclick=function(){pkind=b.dataset.k;document.querySelectorAll('#ptp button').forEach(function(x){x.classList.toggle('on',x===b)});$('pnl').textContent={c:'نام و نام خانوادگی همکار',e:'نام صاحب حساب هزینه وسایل',d:'نام صاحب حساب مواد شوینده'}[pkind]}});
 renderL();
 var edi=-1;
-function resetF(){edi=-1;srcT=null;['nm','vil','area','ac','rent','veh','misc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();$('add').textContent='➕ افزودن';$('cn').style.display='none'}
+function resetF(){edi=-1;srcT=null;['nm','vil','area','ac','rent','veh','misc','disc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();$('add').textContent='➕ افزودن';$('cn').style.display='none'}
 function edSave(o){if(edi>=0){var old=data[edi];o.id=old.id;o.pay=old.pay;data[edi]=o;if(window.SB&&window.user&&o.id&&typeof toRow=='function')window.SB.from('hesab_records').update(toRow(o)).eq('id',o.id).then(function(){});edi=-1;$('add').textContent='➕ افزودن';$('cn').style.display='none'}else{data.push(o);if(srcT&&srcT.n==o.n){var k=tl.indexOf(srcT);if(k>=0){delRow('hesab_turns',tl.splice(k,1)[0]);saveL();renderL()}}srcT=null}}
-window.edR=function(i){var r=data[i];edi=i;$('nm').value=r.n||'';$('vil').value=r.v;lines=(r.items&&r.items.length)?r.items.map(function(x){return{st:x.st,su:x.su,q:x.q,p:x.p,t:x.t}}):[{st:r.st||'متراژ',su:r.su||(r.st?'':'متر'),q:r.a,p:r.up||(r.a?Math.round(r.ac/r.a):0),t:r.ac}];fillSvc('');$('area').value='';$('ac').value='';renderLines();$('rent').value=r.rent;$('veh').value=r.veh=='نامشخص'?'':r.veh;$('misc').value=r.misc;$('y').value=r.y;$('m').value=r.m;$('d').value=r.d;cy=r.y;cm=r.m;cal();calc();$('add').textContent='💾 ذخیره ویرایش';$('cn').style.display='inline-block';$('add').scrollIntoView({behavior:'smooth',block:'center'})};
+window.edR=function(i){var r=data[i];edi=i;$('nm').value=r.n||'';$('vil').value=r.v;lines=(r.items&&r.items.length)?r.items.map(function(x){return{st:x.st,su:x.su,q:x.q,p:x.p,t:x.t}}):[{st:r.st||'متراژ',su:r.su||(r.st?'':'متر'),q:r.a,p:r.up||(r.a?Math.round(r.ac/r.a):0),t:r.ac}];fillSvc('');$('area').value='';$('ac').value='';renderLines();$('rent').value=r.rent;$('veh').value=r.veh=='نامشخص'?'':r.veh;$('misc').value=r.misc;$('disc').value=r.disc||'';$('y').value=r.y;$('m').value=r.m;$('d').value=r.d;cy=r.y;cm=r.m;cal();calc();$('add').textContent='💾 ذخیره ویرایش';$('cn').style.display='inline-block';$('add').scrollIntoView({behavior:'smooth',block:'center'})};
 $('cn').onclick=resetF;
 var ew=-1,et=-1,srcW=null,srcT=null;
 function cwF(){ew=-1;['wn','wv','wp'].forEach(function(i){$(i).value=''});$('wa').textContent='➕ افزودن';$('wcn').style.display='none'}

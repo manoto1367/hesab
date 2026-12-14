@@ -129,3 +129,7 @@ alter table public.hesab_records add column if not exists unit text not null def
 
 -- چند نوع خدمات برای هر رکورد (هر نفر)
 alter table public.hesab_records add column if not exists items jsonb not null default '[]'::jsonb;
+
+-- تخفیف هر نفر
+alter table public.hesab_records add column if not exists discount numeric not null default 0;
+notify pgrst, 'reload schema';
