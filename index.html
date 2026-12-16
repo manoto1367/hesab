@@ -139,7 +139,7 @@ header{position:relative}
 <button data-t="tk">🛒 خرید مواد شوینده و وسایل</button>
 <button data-t="tp">💸 واریز به همکار</button>
 <button data-t="ts">🛎 نوع خدمات</button>
-<button data-t="tv">🏪 مشخصات فروشنده</button>
+<button data-t="tv">🏪 مشخصات فروشنده</button> <button data-t="tbk">💾 پشتیبان‌گیری از اطلاعات</button>
 </nav>
 <main>
 <section id="tw" class="on">
@@ -167,7 +167,7 @@ header{position:relative}
 <div><label>نوع خدمات (از تب «نوع خدمات»)</label><select id="svt"></select></div>
 <div><label>واحد خدمات</label><select id="svu"></select></div>
 <div><label>تعداد</label><input id="area" type="number" min="0" step="any" inputmode="decimal"></div>
-<div><label>قیمت هر واحد (ریال) — خودکار بر اساس نوع خدمات</label><input id="ac" type="number" readonly><div class="wd" id="w_ac"></div></div>
+<div><label>قیمت هر واحد (ریال) — خودکار؛ در صورت تغییر دستی، در «نوع خدمات» هم جایگزین می‌شود</label><input id="ac" type="number" min="0" inputmode="numeric"><div class="wd" id="w_ac"></div></div>
 <div><label>قیمت این خدمت (تعداد × قیمت هر واحد)</label><input id="fc" readonly value="۰"><div class="wd" id="w_fc"></div></div>
 <div style="grid-column:1/-1"><button type="button" class="btn g" id="sl_add">➕ افزودن این خدمت به لیست این نفر</button> <button type="button" class="btn g" id="sl_cn" style="display:none">انصراف از ویرایش خدمت</button>
 <div id="sl_w" style="display:none;margin-top:10px"><div class="tw"><table><thead><tr><th>نوع خدمات</th><th>واحد</th><th>تعداد</th><th>قیمت هر واحد</th><th>قیمت</th><th></th></tr></thead><tbody id="sl_b"></tbody></table></div><div class="tot"><span>جمع خدمات این نفر</span><b id="sl_t">۰ ریال</b></div></div></div>
@@ -270,6 +270,14 @@ header{position:relative}
 </div>
 <div class="card"><h3>🏆 پرهزینه‌ترین روستاها</h3><div id="top"></div></div>
 </section>
+<section id="tbk">
+<div class="card"><h3>💾 پشتیبان‌گیری از اطلاعات</h3>
+<p style="color:var(--mut);margin:0 0 10px">از همهٔ اطلاعات برنامه (رکوردها، لیست انتظار، نوبت‌ها، واریزها، خریدها، نوع خدمات، هزینه نهایی و مشخصات فروشنده) یک فایل پشتیبان روی دستگاه خود ذخیره کنید و هر زمان خواستید آن را بازیابی کنید.</p>
+<div class="kpis" id="bk_i"></div>
+<div class="row"><button class="btn" id="bk_x">⬇️ دریافت فایل پشتیبان</button><button class="btn g" id="bk_r">⬆️ بازیابی از فایل پشتیبان</button><input type="file" id="bk_f" accept=".json,application/json" style="display:none"></div>
+<div class="wd" id="bk_m"></div>
+<p class="wd" style="color:var(--mut);font-weight:400;margin-top:10px">اگر وارد حساب کاربری شده باشید، بازیابی به‌صورت ادغام انجام می‌شود: موارد موجود در حساب حذف نمی‌شوند و موارد فایل پشتیبان که در حساب نیستند به آن اضافه می‌شوند.</p></div>
+</section>
 </main>
 <script>
 var fa=new Intl.NumberFormat('fa-IR'),$=function(i){return document.getElementById(i)};
@@ -306,6 +314,7 @@ function w3(n){var r=[],h=Math.floor(n/100),t=n%100;if(h)r.push(HH[h]);if(t){if(
 function words(n){n=Math.round(n);if(!n)return'';var p=[],i=0;while(n>0&&i<SC.length){var x=n%1000;if(x)p.unshift(w3(x)+(SC[i]?' '+SC[i]:''));n=Math.floor(n/1000);i++}return p.join(' و ')+' ریال'}
 function calc(){var f=$('svt').value?N('area')*N('ac'):0,lt=0;lines.forEach(function(x){lt+=x.t});$('fc').value=fa.format(f);$('sum').textContent=T(lt+f+N('rent')+N('misc')-N('disc'));['ac','rent','misc','disc'].forEach(function(i){$('w_'+i).textContent=words(N(i))});$('w_fc').textContent=words(f)}
 ['area','ac','rent','misc','disc'].forEach(function(i){$(i).oninput=calc});
+$('ac').onchange=function(){var t=$('svt').value,u=$('svu').value,p=N('ac');if(!t||!(p>=0)||this.value==='')return;var j=-1;for(var i=sv.length-1;i>=0;i--){if(sv[i].t==t&&sv[i].u==u){j=i;break}}if(j<0||sv[j].p===p)return;sv[j].p=p;sv[j].a=sv[j].q*p;if(rem()&&sv[j].id)window.SB.from('hesab_services').update(toS(sv[j])).eq('id',sv[j].id).then(function(){});saveL();renderS();calc()};
 function recLines(r){return(r.items&&r.items.length)?r.items:[{st:r.st||'متراژ',su:r.su||(r.st?'':'متر'),q:r.a,p:r.up||(r.a?Math.round(r.ac/r.a):0),t:r.ac}]}
 window.prI=function(i){var r=data[i];if(!r)return;var L=recLines(r),tot=tt(r),f=function(n){return fa.format(Math.round(n))}
 var rows=L.map(function(x,k){return'<tr><td>'+f(k+1)+'</td><td class="l">'+esc(x.st)+'</td><td>'+esc(x.su||'')+'</td><td>'+fa.format(x.q)+'</td><td>'+f(x.p)+'</td><td>'+f(x.t)+'</td></tr>'}).join('');
@@ -364,7 +373,7 @@ var A=agg(data),s=A.s,vk=Object.keys(A.veh);
 $('e1').style.display=data.length?'none':'block';$('e2').style.display=data.length?'none':'block';
 var srt=data.map(function(r,i){return{r:r,i:i}}).sort(function(a,b){return pd(b.r)<pd(a.r)?-1:1});
 $('tb').innerHTML=srt.map(function(o){var r=o.r;return'<tr><td>'+fd(r)+'</td><td>'+esc(r.n||'—')+'</td><td>'+esc(r.v)+'</td><td style="text-align:right;white-space:nowrap">'+svcText(r)+'</td><td>'+fa.format(r.ac)+'</td><td>'+fa.format(r.rent)+'</td><td>'+r.veh+'</td><td>'+fa.format(r.misc)+'</td><td>'+(r.disc?fa.format(r.disc):'—')+'</td><td><b>'+fa.format(tt(r))+'</b></td><td><button class="py '+(r.pay?'ok':'no')+'" onclick="pyT('+o.i+')">'+(r.pay?'✔ واریز انجام شد':'✖ واریز نشده')+'</button></td><td><button class="bt" title="چاپ فاکتور" onclick="prI('+o.i+')">🖨</button><button class="bt" title="ویرایش" onclick="edR('+o.i+')">✏️</button><button class="x" onclick="del('+o.i+')">🗑</button></td></tr>'}).join('');
-$('tf').innerHTML=data.length?'<tr><td>جمع کل</td><td></td><td></td><td></td><td>'+fa.format(s.ac)+'</td><td>'+fa.format(s.rent)+'</td><td></td><td>'+fa.format(s.misc)+'</td><td>'+fa.format(s.disc)+'</td><td>'+fa.format(s.t)+'</td><td></td><td></td></tr>':'';
+$('tf').innerHTML=data.length?'<tr><td>جمع کل</td><td></td><td></td><td></td><td>'+fa.format(s.ac)+'</td><td>'+fa.format(s.rent)+'</td><td></td><td>'+fa.format(s.misc)+'</td><td>'+fa.format(s.disc)+'</td><td>'+fa.format(s.t)+'</td><td><small>مجموع واریزشده‌ها</small><br>'+fa.format(data.reduce(function(a,r){return a+(r.pay?tt(r):0)},0))+'</td><td></td></tr>':'';
 $('vl').innerHTML=vk.map(function(k){return'<option>'+k+'</option>'}).join('');
 var dk=Object.keys(A.days).sort(),mo=Object.keys(A.mon).sort();
 tableFor(A,A.days,dk,fd,'تاریخ','dh','dt','df');tableFor(A,A.mon,mo,fmo,'ماه','mh','mt','mfo');kp($('kp2'),A);
@@ -486,7 +495,18 @@ window.toRec=function(i){var x=tl[i];resetF();srcT=x;$('nm').value=x.n;$('vil').
 $('wcn').onclick=cwF;$('qcn').onclick=cqF;
 window.pyT=function(i){var r=data[i];r.pay=!r.pay;if(window.SB&&window.user&&r.id)window.SB.from('hesab_records').update({paid:r.pay}).eq('id',r.id).then(function(){});save();render()};
 window.del=function(i){var r=data.splice(i,1)[0];if(SB&&user&&r.id)SB.from('hesab_records').delete().eq('id',r.id).then(function(){});save();render()};
-document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button,section').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$(b.dataset.t).classList.add('on');if(b.dataset.t=='t3')render()}});
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button,section').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$(b.dataset.t).classList.add('on');if(b.dataset.t=='t3')render();if(b.dataset.t=='tbk')bkInfo()}});
+function bkCur(){return{hesab:data,hesab_w:wl,hesab_t:tl,hesab_p:pl,hesab_e:eq,hesab_s:sv}}
+function bkMsg(t){$('bk_m').textContent=t}
+function bkInfo(){var l=[['📝 رکوردهای ثبت اطلاعات',data.length],['⏳ لیست انتظار',wl.length],['📅 لیست نوبت',tl.length],['💸 واریزها',pl.length],['🛒 خریدها',eq.length],['🛎 نوع خدمات',sv.length]],lb='';try{lb=localStorage.getItem('hesab_bk')||''}catch(e){}
+$('bk_i').innerHTML=l.map(function(i){return'<div class="k"><small>'+i[0]+'</small><div>'+fa.format(i[1])+'</div></div>'}).join('')+'<div class="k"><small>🕒 آخرین پشتیبان‌گیری</small><div style="font-size:13px">'+(lb?new Date(lb).toLocaleString('fa-IR'):'هنوز انجام نشده')+'</div></div>'}
+$('bk_x').onclick=function(){var o={app:'hesab',v:1,at:new Date().toISOString(),d:{hesab:data,hesab_w:wl,hesab_t:tl,hesab_p:pl,hesab_e:eq,hesab_s:sv,hesab_fo:fo,hesab_dn:dn,hesab_seller:sdr}},b=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hesab-backup-'+o.at.slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);try{localStorage.setItem('hesab_bk',o.at)}catch(e){}bkMsg('✅ فایل پشتیبان ساخته شد.');bkInfo()};
+$('bk_r').onclick=function(){$('bk_f').click()};
+$('bk_f').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){var o;try{o=JSON.parse(rd.result)}catch(e){}if(!o||o.app!=='hesab'||!o.d||typeof o.d!=='object'){bkMsg('❌ فایل پشتیبان معتبر نیست.');return}
+var on=!!(SB&&user);if(!confirm(on?'اطلاعات فایل پشتیبان با اطلاعات حساب شما ادغام می‌شود. ادامه می‌دهید؟':'اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین می‌شود. ادامه می‌دهید؟'))return;
+var cur=bkCur();Object.keys(cur).forEach(function(k){var a=Array.isArray(o.d[k])?o.d[k]:[];if(on){var ids={};cur[k].forEach(function(x){if(x.id)ids[x.id]=1});a.forEach(function(x){if(x.id&&!ids[x.id])delete x.id})}try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}});
+fo=(o.d.hesab_fo===null||o.d.hesab_fo===undefined)?null:+o.d.hesab_fo;saveFo();dn=+o.d.hesab_dn||0;saveDn();if(o.d.hesab_seller){sdr=nSel(o.d.hesab_seller);saveSel()}
+bkMsg('✅ بازیابی انجام شد؛ در حال بارگذاری مجدد...');setTimeout(function(){location.reload()},900)};rd.readAsText(f)};
 function fillSvc(t,u){var ts=uniq(sv.map(function(x){return x.t}));if(t&&ts.indexOf(t)<0)ts.push(t);
 $('svt').innerHTML='<option value="">'+(ts.length?'انتخاب نوع خدمات':'ابتدا در تب «نوع خدمات» ثبت کنید')+'</option>'+ts.map(function(v){return'<option value="'+esc(v)+'">'+esc(v)+'</option>'}).join('');$('svt').value=t||'';fillUnits(u)}
 function fillUnits(u){var t=$('svt').value,us=uniq(sv.filter(function(x){return x.t==t}).map(function(x){return x.u}));if(u&&us.indexOf(u)<0)us.push(u);
