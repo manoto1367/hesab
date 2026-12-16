@@ -169,7 +169,7 @@ header{position:relative}
 <div><label>تعداد</label><input id="area" type="number" min="0" step="any" inputmode="decimal"></div>
 <div><label>قیمت هر واحد (ریال) — خودکار بر اساس نوع خدمات</label><input id="ac" type="number" readonly><div class="wd" id="w_ac"></div></div>
 <div><label>قیمت این خدمت (تعداد × قیمت هر واحد)</label><input id="fc" readonly value="۰"><div class="wd" id="w_fc"></div></div>
-<div style="grid-column:1/-1"><button type="button" class="btn g" id="sl_add">➕ افزودن این خدمت به لیست این نفر</button>
+<div style="grid-column:1/-1"><button type="button" class="btn g" id="sl_add">➕ افزودن این خدمت به لیست این نفر</button> <button type="button" class="btn g" id="sl_cn" style="display:none">انصراف از ویرایش خدمت</button>
 <div id="sl_w" style="display:none;margin-top:10px"><div class="tw"><table><thead><tr><th>نوع خدمات</th><th>واحد</th><th>تعداد</th><th>قیمت هر واحد</th><th>قیمت</th><th></th></tr></thead><tbody id="sl_b"></tbody></table></div><div class="tot"><span>جمع خدمات این نفر</span><b id="sl_t">۰ ریال</b></div></div></div>
 <div><label>کرایه ماشین (ریال)</label><input id="rent" type="number" min="0" inputmode="numeric"><div class="wd" id="w_rent"></div></div>
 <div><label>نوع ماشین</label><input id="veh" list="vl" placeholder="نوع ماشین را وارد کنید"><datalist id="vl"></datalist></div>
@@ -293,6 +293,8 @@ function toRow(r){var o={y:r.y,m:r.m,d:r.d,village:r.v,area:r.a,unit_price:r.up|
 function fromRow(x){return{id:x.id,y:x.y,m:x.m,d:x.d,v:x.village,a:+x.area,up:+x.unit_price,ac:+x.area_cost,rent:+x.rent,veh:x.vehicle,n:x.person||'',st:x.service||'',su:x.unit||'',items:x.items||[],pay:!!x.paid,misc:+x.misc,disc:+x.discount||0}}
 var inf=new Set();function persist(){try{localStorage.setItem('hesab',JSON.stringify(data))}catch(e){}}
 function syncNew(){if(!SB||!user)return Promise.resolve();var p=data.filter(function(r){return!r.id&&!inf.has(r)});if(!p.length)return Promise.resolve();p.forEach(function(r){inf.add(r)});return SB.from('hesab_records').insert(p.map(function(r){return toRow(r)})).select().then(function(res){p.forEach(function(r){inf.delete(r)});if(res.error){msg('خطا در ذخیره: '+res.error.message);return}res.data.forEach(function(x,i){p[i].id=x.id});persist()},function(e){p.forEach(function(r){inf.delete(r)})})}
+function rk(r){return[r.y,r.m,r.d,r.v,r.n||'',Math.round(r.ac||0),Math.round(r.rent||0),Math.round(r.misc||0),r.veh].join('|')}
+function loginSync(){return SB.from('hesab_records').select('*').then(function(res){if(!res.error){var u={};res.data.map(fromRow).forEach(function(r){(u[rk(r)]=u[rk(r)]||[]).push(r)});data.forEach(function(l){if(!l.id){var a=u[rk(l)];if(a&&a.length)l.id=a.shift().id}});persist()}return syncNew().then(loadRemote)})}
 function loadRemote(){return SB.from('hesab_records').select('*').order('created_at').then(function(res){if(res.error){msg('خطا در بارگذاری: '+res.error.message);return}var pend=data.filter(function(r){return!r.id});data=res.data.map(fromRow).concat(pend);persist();render();loadLists()})}
 function T(n){return fa.format(Math.round(n))+' ریال'}
 function pd(r){return r.y+'/'+('0'+r.m).slice(-2)+'/'+('0'+r.d).slice(-2)}
@@ -324,10 +326,14 @@ o.innerHTML=h;o.classList.add('on');o.scrollTop=0;document.documentElement.style
 window.clI=function(){var o=document.getElementById('invov');if(o)o.classList.remove('on');document.documentElement.style.overflow=''};
 function svcText(r){if(r.items&&r.items.length)return r.items.map(function(x){return esc(x.st)+' '+fa.format(x.q)+' '+esc(x.su)}).join('<br>');return r.st?esc(r.st)+' '+fa.format(r.a)+' '+esc(r.su||''):'متراژ '+fa.format(r.a)+' متر'}
 function curLine(){var q=N('area'),p=N('ac'),st=$('svt').value;return st&&q>0?{st:st,su:$('svu').value,q:q,p:p,t:q*p}:null}
-function renderLines(){var t=0;$('sl_b').innerHTML=lines.map(function(x,i){t+=x.t;return'<tr><td>'+esc(x.st)+'</td><td>'+esc(x.su)+'</td><td>'+fa.format(x.q)+'</td><td>'+fa.format(x.p)+'</td><td><b>'+fa.format(x.t)+'</b></td><td><button class="x" onclick="dL('+i+')">🗑</button></td></tr>'}).join('');$('sl_w').style.display=lines.length?'block':'none';$('sl_t').textContent=T(t);calc()}
-window.dL=function(i){lines.splice(i,1);renderLines()};
-$('sl_add').onclick=function(){var l=curLine();if(!l){$('svt').focus();return}lines.push(l);fillSvc('');$('area').value='';svcPrice();renderLines()};
-$('add').onclick=function(){var v=$('vil').value.trim();if(!v){$('vil').focus();return}var l=curLine();if(l)lines.push(l);if(!lines.length){$('svt').focus();return}
+var eli=-1;
+function cSl(){eli=-1;$('sl_add').textContent='➕ افزودن این خدمت به لیست این نفر';$('sl_cn').style.display='none'}
+function renderLines(){var t=0;$('sl_b').innerHTML=lines.map(function(x,i){t+=x.t;return'<tr'+(i===eli?' style="background:rgba(37,99,235,.12)"':'')+'><td>'+esc(x.st)+'</td><td>'+esc(x.su)+'</td><td>'+fa.format(x.q)+'</td><td>'+fa.format(x.p)+'</td><td><b>'+fa.format(x.t)+'</b></td><td style="white-space:nowrap"><button type="button" class="bt" title="ویرایش" onclick="edL('+i+')">✏️</button><button type="button" class="x" onclick="dL('+i+')">🗑</button></td></tr>'}).join('');$('sl_w').style.display=lines.length?'block':'none';$('sl_t').textContent=T(t);calc()}
+window.dL=function(i){lines.splice(i,1);if(eli===i){cSl();$('area').value='';fillSvc('');svcPrice()}else if(eli>i)eli--;renderLines()};
+window.edL=function(i){var x=lines[i];if(!x)return;eli=i;fillSvc(x.st,x.su);$('area').value=x.q;$('ac').value=x.p;$('sl_add').textContent='💾 ذخیره ویرایش این خدمت';$('sl_cn').style.display='inline-block';renderLines();$('svt').scrollIntoView({behavior:'smooth',block:'center'})};
+$('sl_cn').onclick=function(){cSl();$('area').value='';fillSvc('');svcPrice();renderLines()};
+$('sl_add').onclick=function(){var l=curLine();if(!l){$('svt').focus();return}if(eli>=0&&lines[eli])lines[eli]=l;else lines.push(l);cSl();fillSvc('');$('area').value='';svcPrice();renderLines()};
+$('add').onclick=function(){var v=$('vil').value.trim();if(!v){$('vil').focus();return}var l=curLine();if(l){if(eli>=0&&lines[eli])lines[eli]=l;else lines.push(l)}cSl();if(!lines.length){$('svt').focus();return}
 var ac=0,qa=0;lines.forEach(function(x){ac+=x.t;qa+=x.q});
 var o=({y:+$('y').value,m:+$('m').value,d:+$('d').value,n:$('nm').value.trim(),st:lines.map(function(x){return x.st}).join('، '),su:'',items:lines.slice(),v:v,a:qa,up:qa?Math.round(ac/qa):0,ac:ac,rent:N('rent'),veh:$('veh').value.trim()||'نامشخص',misc:N('misc'),disc:N('disc')});edSave(o);
 save();['nm','vil','area','ac','rent','veh','misc','disc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();render()};
@@ -465,9 +471,9 @@ $('pf').innerHTML=pl.length?'<tr><td>جمع کل (ریال)</td><td></td><td></t
 document.querySelectorAll('#ptp button').forEach(function(b){b.onclick=function(){pkind=b.dataset.k;document.querySelectorAll('#ptp button').forEach(function(x){x.classList.toggle('on',x===b)});$('pnl').textContent={c:'نام و نام خانوادگی همکار',e:'نام صاحب حساب هزینه وسایل',d:'نام صاحب حساب مواد شوینده'}[pkind]}});
 renderL();
 var edi=-1;
-function resetF(){edi=-1;srcT=null;['nm','vil','area','ac','rent','veh','misc','disc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();$('add').textContent='➕ افزودن';$('cn').style.display='none'}
+function resetF(){cSl();edi=-1;srcT=null;['nm','vil','area','ac','rent','veh','misc','disc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();$('add').textContent='➕ افزودن';$('cn').style.display='none'}
 function edSave(o){if(edi>=0){var old=data[edi];o.id=old.id;o.pay=old.pay;data[edi]=o;if(window.SB&&window.user&&o.id&&typeof toRow=='function')window.SB.from('hesab_records').update(toRow(o)).eq('id',o.id).then(function(){});edi=-1;$('add').textContent='➕ افزودن';$('cn').style.display='none'}else{data.push(o);if(srcT&&srcT.n==o.n){var k=tl.indexOf(srcT);if(k>=0){delRow('hesab_turns',tl.splice(k,1)[0]);saveL();renderL()}}srcT=null}}
-window.edR=function(i){var r=data[i];edi=i;$('nm').value=r.n||'';$('vil').value=r.v;lines=(r.items&&r.items.length)?r.items.map(function(x){return{st:x.st,su:x.su,q:x.q,p:x.p,t:x.t}}):[{st:r.st||'متراژ',su:r.su||(r.st?'':'متر'),q:r.a,p:r.up||(r.a?Math.round(r.ac/r.a):0),t:r.ac}];fillSvc('');$('area').value='';$('ac').value='';renderLines();$('rent').value=r.rent;$('veh').value=r.veh=='نامشخص'?'':r.veh;$('misc').value=r.misc;$('disc').value=r.disc||'';$('y').value=r.y;$('m').value=r.m;$('d').value=r.d;cy=r.y;cm=r.m;cal();calc();$('add').textContent='💾 ذخیره ویرایش';$('cn').style.display='inline-block';$('add').scrollIntoView({behavior:'smooth',block:'center'})};
+window.edR=function(i){var r=data[i];cSl();edi=i;$('nm').value=r.n||'';$('vil').value=r.v;lines=(r.items&&r.items.length)?r.items.map(function(x){return{st:x.st,su:x.su,q:x.q,p:x.p,t:x.t}}):[{st:r.st||'متراژ',su:r.su||(r.st?'':'متر'),q:r.a,p:r.up||(r.a?Math.round(r.ac/r.a):0),t:r.ac}];fillSvc('');$('area').value='';$('ac').value='';renderLines();$('rent').value=r.rent;$('veh').value=r.veh=='نامشخص'?'':r.veh;$('misc').value=r.misc;$('disc').value=r.disc||'';$('y').value=r.y;$('m').value=r.m;$('d').value=r.d;cy=r.y;cm=r.m;cal();calc();$('add').textContent='💾 ذخیره ویرایش';$('cn').style.display='inline-block';$('add').scrollIntoView({behavior:'smooth',block:'center'})};
 $('cn').onclick=resetF;
 var ew=-1,et=-1,srcW=null,srcT=null;
 function cwF(){ew=-1;['wn','wv','wp'].forEach(function(i){$(i).value=''});$('wa').textContent='➕ افزودن';$('wcn').style.display='none'}
@@ -529,7 +535,7 @@ $('lx').onclick=function(){SB.auth.signOut()};
 function dr(o){$('dr').classList.toggle('open',!!o);$('ov').style.display=o?'block':'none'}
 $('hb').onclick=function(){dr(1)};$('xc').onclick=function(){dr(0)};$('ov').onclick=function(){dr(0)};
 function ui(){if(user)dr(0);$('hb').classList.toggle('in',!!user);$('lo').style.display=(user||!SB)?'none':'block';$('ln').style.display=user?'flex':'none';if(user)$('lu').textContent='وارد شده: '+user.email}
-if(SB){SB.auth.onAuthStateChange(function(ev,s){var was=user;user=s?s.user:null;ui();if(user&&!was){setTimeout(function(){syncNew().then(loadRemote)},0)}if(!user&&was){data=[];wl=[];tl=[];pl=[];eq=[];sv=[];fo=null;dn=0;try{localStorage.removeItem('hesab_dn');localStorage.removeItem('hesab_e');localStorage.removeItem('hesab_fo');localStorage.removeItem('hesab');localStorage.removeItem('hesab_w');localStorage.removeItem('hesab_t');localStorage.removeItem('hesab_p');localStorage.removeItem('hesab_s');localStorage.removeItem('hesab_seller')}catch(e){}sdr=ldSel();render();renderL()}})}else{ui()}
+if(SB){SB.auth.onAuthStateChange(function(ev,s){var was=user;user=s?s.user:null;ui();if(user&&!was){setTimeout(loginSync,0)}if(!user&&was){data=[];wl=[];tl=[];pl=[];eq=[];sv=[];fo=null;dn=0;try{localStorage.removeItem('hesab_dn');localStorage.removeItem('hesab_e');localStorage.removeItem('hesab_fo');localStorage.removeItem('hesab');localStorage.removeItem('hesab_w');localStorage.removeItem('hesab_t');localStorage.removeItem('hesab_p');localStorage.removeItem('hesab_s');localStorage.removeItem('hesab_seller')}catch(e){}sdr=ldSel();render();renderL()}})}else{ui()}
 var dpr=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dpr=e;$('inst').style.display='block'});
 $('inst').onclick=function(){if(dpr){dpr.prompt();dpr=null;$('inst').style.display='none'}};
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
