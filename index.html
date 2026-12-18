@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f8b7d">
+<meta name="theme-color" content="#127a6e"><script>try{var _t=localStorage.getItem("hesab_theme");if(_t)document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,9 +17,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f1f5f4;--card:#fff;--tx:#12302c;--mut:#5f7a76;--pri:#0f8b7d;--pri2:#14b8a6;--acc:#e9a23b;--bd:#d9e5e3;--rd:#e5604d}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a19;--card:#13292800;--card:#122826;--tx:#e6f4f1;--mut:#8fb0ab;--bd:#21403c}}
-:root[data-theme="dark"]{--bg:#0b1a19;--card:#122826;--tx:#e6f4f1;--mut:#8fb0ab;--bd:#21403c}
+--bg:#eef4f2;--card:#fbfdfc;--tx:#1e3a36;--mut:#62807b;--pri:#127a6e;--pri2:#3fb6a3;--acc:#e0ab4e;--bd:#dbe7e4;--rd:#d9604f;--sh:0 8px 24px rgba(18,70,62,.08);--g1:#cfe9e3aa;--g2:#f3e6c8aa;--h1:#0d5f57;--h2:#1f8f81;--h3:#58b9a6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c1b;--card:#162a28;--tx:#d9e9e6;--mut:#8aa8a3;--pri:#2aa593;--pri2:#47c2ae;--bd:#23413d;--sh:0 8px 24px rgba(0,0,0,.35);--g1:#14504a55;--g2:#3a2f1a44;--h1:#0a3d38;--h2:#12665d;--h3:#2e8a7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c1b;--card:#162a28;--tx:#d9e9e6;--mut:#8aa8a3;--pri:#2aa593;--pri2:#47c2ae;--bd:#23413d;--sh:0 8px 24px rgba(0,0,0,.35);--g1:#14504a55;--g2:#3a2f1a44;--h1:#0a3d38;--h2:#12665d;--h3:#2e8a7b;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
@@ -116,10 +116,50 @@ header{position:relative}
 #invov .iv-no{direction:ltr;unicode-bidi:plaintext;white-space:normal;word-break:break-word}#invov table.iv-bt{table-layout:auto}#invov table.iv-bt th:nth-child(n){width:auto!important}
 @media(max-width:560px){#invov{padding:6px;font-size:12px}#invov .iv-in{padding:8px}#invov .iv-top{grid-template-columns:1fr;text-align:center}#invov .iv-top .iv-b{text-align:center}#invov .iv-c{font-size:17px;padding:6px 14px}#invov .iv-box{grid-template-columns:1fr}#invov th,#invov td{padding:5px 2px;font-size:11px}#invov th{white-space:normal}#invov .iv-sg div{height:80px}#invov table{table-layout:fixed}#invov th:nth-child(1){width:11%!important}#invov th:nth-child(3),#invov th:nth-child(4){width:12%}#invov th:nth-child(5){width:19%}#invov th:nth-child(6){width:21%}#invov tfoot tr.iv-g td{font-size:12px}}
 @media print{body>*:not(#invov){display:none!important}#invov{position:static;overflow:visible;padding:0;display:block}#invov .iv-np{display:none}#invov .iv-in{border:2px solid #000}#invov .iv-ed{border-bottom-color:transparent}#invov .iv-ed:empty:before{color:#555}}
+
+/* ===== تم جدید: آرام و چشم‌نواز ===== */
+body{background:radial-gradient(1100px 480px at 90% -8%,var(--g1),transparent 60%),radial-gradient(900px 460px at -8% 8%,var(--g2),transparent 55%),var(--bg);background-attachment:fixed}
+header{background:linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3));border-radius:0 0 34px 34px;box-shadow:0 12px 30px rgba(13,95,87,.25)}
+header h1{letter-spacing:.5px}
+nav button{border:1px solid var(--bd);box-shadow:var(--sh);transition:transform .2s,background .2s,color .2s}
+nav button:hover{color:var(--pri);transform:translateY(-2px)}
+nav button.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(18,122,110,.35)}
+.card{border-radius:20px;box-shadow:var(--sh)}
+.card:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(18,70,62,.12)}
+.card h3::before{content:"";display:inline-block;width:4px;height:16px;border-radius:4px;margin-left:8px;vertical-align:-2px;background:linear-gradient(var(--pri2),var(--acc))}
+input,select{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(63,182,163,.25)}
+input[readonly]{opacity:.85}
+.btn{background:linear-gradient(135deg,#e8b65f,#d9a040);box-shadow:0 4px 12px rgba(217,160,64,.35);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.g{background:transparent;box-shadow:none}
+.btn.g:hover{background:var(--bg);filter:none}
+th{background:var(--bg)}
+main tbody tr:nth-child(even) td{background:rgba(18,122,110,.035)}
+main tbody tr:hover td{background:rgba(63,182,163,.10)}
+.tot{box-shadow:0 8px 20px rgba(18,122,110,.25)}
+.k{box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.k:nth-child(1){background:linear-gradient(135deg,#127a6e,#3fb6a3)}
+.k:nth-child(2){background:linear-gradient(135deg,#3b78b5,#6aa6e0)}
+.k:nth-child(3){background:linear-gradient(135deg,#c98a2b,#e6b45f)}
+.k:nth-child(4){background:linear-gradient(135deg,#7c5cc4,#a58be0)}
+.k:nth-child(5){background:linear-gradient(135deg,#d2604f,#ec8f80)}
+.k:nth-child(6){background:linear-gradient(135deg,#4b5f73,#7a8fa3)}
+.k:nth-child(n+7){background:linear-gradient(135deg,#0f766e,#34cdb8)}
+.py.ok{background:#2f9e6b}.py.no{background:#d9604f}
+.seg{border-radius:16px;box-shadow:var(--sh)}
+.in{border-right-color:var(--pri2)}
+::selection{background:rgba(63,182,163,.35)}
+*{scrollbar-width:thin;scrollbar-color:var(--pri2) transparent}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:var(--pri2);border-radius:8px}
+.tgb{z-index:5;position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;width:44px;height:44px;border:0;border-radius:12px;background:#ffffff30;cursor:pointer;font-size:20px;line-height:1;color:#fff;backdrop-filter:blur(4px);transition:background .2s,transform .2s}
+.tgb:hover{background:#ffffff4d;transform:rotate(15deg)}
+body,.card,nav button,input,select{transition-property:background,color,border-color,box-shadow,transform;transition-duration:.25s}
 </style>
 </head>
 <body>
-<header><button id="hb" class="hb" aria-label="منو"><i></i><i></i><i></i></button><h1>💰 حساب</h1><p>ثبت، گزارش و داشبورد هزینه‌های روستاها — همه مبالغ به ریال</p></header>
+<header><button id="hb" class="hb" aria-label="منو"><i></i><i></i><i></i></button><button type="button" class="tgb" id="tgl" title="تغییر حالت روز/شب" aria-label="تغییر حالت روز/شب">🌙</button><h1>💰 حساب</h1><p>ثبت، گزارش و داشبورد هزینه‌های روستاها — همه مبالغ به ریال</p></header>
 <div id="ov"></div>
 <aside id="dr" class="dr"><button class="x2" id="xc" aria-label="بستن">✕</button>
 <div id="lg"><h3>☁️ ورود به حساب Supabase</h3>
@@ -161,7 +201,7 @@ header{position:relative}
 
 <div class="card"><h3>ثبت رکورد جدید</h3>
 <div class="grid">
-<div style="grid-column:1/-1"><label>تاریخ (شمسی) — روی روز دلخواه بزنید</label><div class="cal"><div class="ch"><button type="button" class="btn g" id="pm">‹ ماه قبل</button><b id="ct"></b><button type="button" class="btn g" id="nm">ماه بعد ›</button></div><div class="cg" id="cg"></div><div class="cs" id="cs"></div></div><input type="hidden" id="y"><input type="hidden" id="m"><input type="hidden" id="d"></div>
+<div style="grid-column:1/-1"><label>تاریخ (شمسی) — روی روز دلخواه بزنید</label><div class="cal"><div class="ch"><button type="button" class="btn g" id="pm">‹ ماه قبل</button><b id="ct"></b><button type="button" class="btn g" id="nxm">ماه بعد ›</button></div><div class="cg" id="cg"></div><div class="cs" id="cs"></div></div><input type="hidden" id="y"><input type="hidden" id="m"><input type="hidden" id="d"></div>
 <div><label>نام و نام خانوادگی (از لیست نوبت)</label><input id="nm" list="tnl"><datalist id="tnl"></datalist></div>
 <div><label>نام روستا</label><input id="vil" placeholder="مثلاً: ده‌نو"></div>
 <div><label>نوع خدمات (از تب «نوع خدمات»)</label><select id="svt"></select></div>
@@ -291,7 +331,7 @@ var cy=J[0],cm=J[1];$('y').value=J[0];$('m').value=J[1];$('d').value=J[2];
 function cal(){var g=j2g(cy,cm,1),f=(new Date(g[0],g[1]-1,g[2]).getDay()+1)%7,h='',W=['ش','ی','د','س','چ','پ','ج'];W.forEach(function(w){h+='<i class="w">'+w+'</i>'});for(var i=0;i<f;i++)h+='<i></i>';for(var d=1;d<=ml(cy,cm);d++){var on=+$('y').value==cy&&+$('m').value==cm&&+$('d').value==d,td=cy==J[0]&&cm==J[1]&&d==J[2];h+='<button type="button" class="dy'+(on?' on':'')+(td?' td':'')+'" data-d="'+d+'">'+fa.format(d)+'</button>'}
 $('cg').innerHTML=h;$('ct').textContent=MN[cm-1]+' '+P(cy);$('cs').textContent='تاریخ انتخاب‌شده: '+P(+$('d').value)+' '+MN[$('m').value-1]+' '+P($('y').value);
 document.querySelectorAll('.dy').forEach(function(b){b.onclick=function(){$('y').value=cy;$('m').value=cm;$('d').value=b.dataset.d;cal()}})}
-$('pm').onclick=function(){cm--;if(cm<1){cm=12;cy--}cal()};$('nm').onclick=function(){cm++;if(cm>12){cm=1;cy++}cal()};cal();
+$('pm').onclick=function(){cm--;if(cm<1){cm=12;cy--}cal()};$('nxm').onclick=function(){cm++;if(cm>12){cm=1;cy++}cal()};cal();
 var data=[];try{data=JSON.parse(localStorage.getItem('hesab')||'[]')}catch(e){}
 function save(){try{localStorage.setItem('hesab',JSON.stringify(data))}catch(e){}syncNew()}
 var DEF_URL='https://tdkadbumjmlxmedvhnqm.supabase.co',DEF_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRka2FkYnVtam1seG1lZHZobnFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0OTA0MzcsImV4cCI6MjExMTA2NjQzN30.uNkl_5bHXR35fgl9h2TKoGvXyhqZqerFZ9ueGjrV-eY',SB_URL=DEF_URL,SB_KEY=DEF_KEY;
@@ -496,6 +536,11 @@ $('wcn').onclick=cwF;$('qcn').onclick=cqF;
 window.pyT=function(i){var r=data[i];r.pay=!r.pay;if(window.SB&&window.user&&r.id)window.SB.from('hesab_records').update({paid:r.pay}).eq('id',r.id).then(function(){});save();render()};
 window.del=function(i){var r=data.splice(i,1)[0];if(SB&&user&&r.id)SB.from('hesab_records').delete().eq('id',r.id).then(function(){});save();render()};
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button,section').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$(b.dataset.t).classList.add('on');if(b.dataset.t=='t3')render();if(b.dataset.t=='tbk')bkInfo()}});
+var TH=null;try{TH=localStorage.getItem('hesab_theme')}catch(e){}
+function curDark(){return TH?TH==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function applyTh(){var r=document.documentElement;if(TH)r.setAttribute('data-theme',TH);else r.removeAttribute('data-theme');$('tgl').textContent=curDark()?'☀️':'🌙';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=curDark()?'#0a3d38':'#127a6e'}
+$('tgl').onclick=function(){TH=curDark()?'light':'dark';try{localStorage.setItem('hesab_theme',TH)}catch(e){}applyTh();if($('t3').classList.contains('on'))render()};
+applyTh();
 function bkCur(){return{hesab:data,hesab_w:wl,hesab_t:tl,hesab_p:pl,hesab_e:eq,hesab_s:sv}}
 function bkMsg(t){$('bk_m').textContent=t}
 function bkInfo(){var l=[['📝 رکوردهای ثبت اطلاعات',data.length],['⏳ لیست انتظار',wl.length],['📅 لیست نوبت',tl.length],['💸 واریزها',pl.length],['🛒 خریدها',eq.length],['🛎 نوع خدمات',sv.length]],lb='';try{lb=localStorage.getItem('hesab_bk')||''}catch(e){}
