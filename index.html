@@ -224,7 +224,7 @@ body,.card,nav button,input,select{transition-property:background,color,border-c
 <section id="te">
 <div class="card"><h3>🧮 هزینه خدمات نهایی</h3>
 <div class="grid"><div><label>هزینه خدمات نهایی (ریال)</label><input id="fo" type="number" min="0" inputmode="numeric"><div class="wd" id="w_fo"></div><div class="wd" id="fm" style="color:var(--mut)"></div></div>
-<div><label>مجموع خودکار رکوردهای واریزشده (سبز)</label><input id="fa" readonly></div></div>
+<div><label>واریزشده‌ها (سبز) منهای کرایه ماشین آن‌ها</label><input id="fa" readonly></div></div>
 <div class="row"><button class="btn" id="fs">✅ ثبت هزینه خدمات نهایی</button><button class="btn g" id="fr">بازگشت به مجموع خودکار</button></div></div>
 <div class="card"><h3>🛒 خرید مواد شوینده و وسایل مورد نیاز</h3>
 <div class="grid"><div><label>مجموع خرید مواد شوینده و وسایل (از تب «خرید مواد شوینده و وسایل»)</label><input id="kt" readonly><div class="wd" id="w_kt"></div></div>
@@ -489,7 +489,7 @@ if(!n){m.textContent='نام و نام خانوادگی را وارد کنید.'
 m.textContent='';pl.push({k:pkind,n:n,c:c,a:a,y:+$('pd_y').value,m:+$('pd_m').value,d:+$('pd_d').value,r:dig($('pr').value.trim())});
 ['pn','pc','pa','pr'].forEach(function(i){$(i).value=''});$('w_pa').textContent='';saveL();renderL()};
 var PK={c:'👥 به همکار',e:'🛠 حساب هزینه وسایل',d:'🧴 حساب مواد شوینده'},pkind='c';
-function fcost(){if(fo!==null)return fo;var t=0;data.forEach(function(r){if(r.pay)t+=r.ac});return t}
+function fcost(){if(fo!==null)return fo;var t=0;data.forEach(function(r){if(r.pay)t+=tt(r)-r.rent});return t}
 function esum(){var t=0;eq.forEach(function(x){t+=x.a});return t}
 function pdsum(){var t=0;pl.forEach(function(x){if(x.k=='d'||x.k=='e')t+=x.a});return t}
 function renderK(){var t=esum();$('ke').style.display=eq.length?'none':'block';$('kb').innerHTML=eq.map(function(x,i){return'<tr><td>'+esc(x.t||'—')+'</td><td><b>'+fa.format(x.a)+'</b></td><td><button class="x" onclick="dK('+i+')">🗑</button></td></tr>'}).join('');$('kf').innerHTML=eq.length?'<tr><td>جمع کل (ریال)</td><td>'+fa.format(t)+'</td><td></td></tr>':'';$('kst').textContent=fa.format(t)+' ریال'}
@@ -499,7 +499,7 @@ $('kadd').onclick=function(){var d=$('kd').value.trim(),a=+$('ka').value||0,m=$(
 function saveFo(lo){try{if(fo===null)localStorage.removeItem('hesab_fo');else localStorage.setItem('hesab_fo',String(fo))}catch(e){}
 if(lo||!rem())return;if(fo===null)window.SB.from('hesab_kv').delete().eq('key','fo').then(function(){});else window.SB.from('hesab_kv').upsert({key:'fo',value:String(fo)},{onConflict:'user_id,key'}).then(function(){})}
 function cards(a){return a.map(function(i){return'<div class="k"><small>'+i[0]+'</small><div>'+T(i[1])+'</div></div>'}).join('')}
-function renderE(){var f=fcost(),auto=0,np=0;data.forEach(function(r){if(r.pay){auto+=r.ac;np++}});
+function renderE(){var f=fcost(),auto=0,np=0;data.forEach(function(r){if(r.pay){auto+=tt(r)-r.rent;np++}});
 if(document.activeElement!==$('fo'))$('fo').value=Math.round(f);
 $('w_fo').textContent=words(f);$('fa').value=fa.format(Math.round(auto))+' ریال';
 $('fm').textContent=(fo!==null?'مقدار دستی ثبت‌شده است':'خودکار از رکوردهای واریزشده')+' — '+fa.format(np)+' رکورد واریزشده از '+fa.format(data.length);var n=dn>0?dn:0;var kt=esum(),kp=pdsum(),kv=kt-kp,bs=f-kv;$('kt').value=fa.format(Math.round(kt))+' ریال';$('w_kt').textContent=words(kt);$('kp').value=fa.format(Math.round(kp))+' ریال';$('w_kp').textContent=words(kp);$('kv').value=fa.format(Math.round(kv))+' ریال';$('w_kv').textContent=(kv<0?'منفی ':'')+words(Math.abs(kv));$('dvb').value=fa.format(Math.round(bs))+' ریال';$('w_dvb').textContent=(bs<0?'منفی ':'')+words(Math.abs(bs));$('shr').value=n?fa.format(Math.round(bs/n))+' ریال':'';$('w_shr').textContent=n?(bs<0?'منفی ':'')+words(Math.abs(bs/n)):'';if(document.activeElement!==$('dvn'))$('dvn').value=dn||'';renderK()}
