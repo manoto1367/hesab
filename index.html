@@ -246,6 +246,8 @@ body,.card,nav button,input,select{transition-property:background,color,border-c
 <section id="tp">
 <div class="card"><h3>💸 ثبت واریز</h3><div class="seg" id="ptp"><button class="on" data-k="c">👥 به همکار</button><button data-k="d">🧴 حساب مواد شوینده</button></div>
 <div class="grid">
+<div id="ttw"><label>عنوان</label><select id="ptt"><option value="">انتخاب عنوان</option><option value="r">کرایه</option><option value="s">سهم</option></select></div>
+<div id="pvw" style="display:none"><label>نوع ماشین</label><select id="pvh"></select></div>
 <div><label id="pnl">نام و نام خانوادگی همکار</label><input id="pn"></div>
 <div><label>شماره کارت (۱۶ رقم)</label><input id="pc" inputmode="numeric" dir="ltr" maxlength="24" placeholder="0000 0000 0000 0000"></div>
 <div><label>مبلغ (ریال)</label><input id="pa" type="number" min="0" inputmode="numeric"><div class="wd" id="w_pa"></div></div>
@@ -486,9 +488,16 @@ $('pc').oninput=function(){var c=dig(this.value).replace(/\D/g,'').slice(0,16);t
 $('pv').onclick=function(){showC=!showC;this.textContent=showC?'🙈 پنهان‌کردن شماره کارت‌ها':'👁 نمایش شماره کارت‌ها';renderP()};
 $('pk').onclick=function(){var n=$('pn').value.trim(),c=dig($('pc').value).replace(/\D/g,''),a=+$('pa').value||0,m=$('pm');
 if(!n){m.textContent='نام و نام خانوادگی را وارد کنید.';return}if(c.length!=16){m.textContent='شماره کارت باید ۱۶ رقم باشد.';return}if(a<=0){m.textContent='مبلغ را وارد کنید.';return}
-m.textContent='';pl.push({k:pkind,n:n,c:c,a:a,y:+$('pd_y').value,m:+$('pd_m').value,d:+$('pd_d').value,r:dig($('pr').value.trim())});
-['pn','pc','pa','pr'].forEach(function(i){$(i).value=''});$('w_pa').textContent='';saveL();renderL()};
-var PK={c:'👥 به همکار',e:'🛠 حساب هزینه وسایل',d:'🧴 حساب مواد شوینده'},pkind='c';
+var k=pkind;if(k=='c'){var tl_=$('ptt').value;if(!tl_){m.textContent='عنوان (کرایه یا سهم) را انتخاب کنید.';return}if(tl_=='r'){if(!$('pvh').value){m.textContent='نوع ماشین را انتخاب کنید.';return}k='r:'+$('pvh').value}}
+m.textContent='';pl.push({k:k,n:n,c:c,a:a,y:+$('pd_y').value,m:+$('pd_m').value,d:+$('pd_d').value,r:dig($('pr').value.trim())});
+['pn','pc','pa','pr'].forEach(function(i){$(i).value=''});$('w_pa').textContent='';$('ptt').value='';$('pvh').value='';ttl();saveL();renderL()};
+function ttl(){var c=pkind=='c';$('ttw').style.display=c?'':'none';$('pvw').style.display=c&&$('ptt').value=='r'?'':'none'}
+$('ptt').onchange=ttl;
+function isR(k){return String(k).indexOf('r:')===0}
+function pkl(k){return isR(k)?'🚚 کرایه '+esc(k.slice(2)):PK[k]}
+// موجودی هر ماشین = مجموع کرایه رکوردها منهای واریزهای کرایه همان ماشین
+function vbal(){var o={};data.forEach(function(r){var v=r.veh||'نامشخص';if(r.rent||o[v]!==undefined)o[v]=(o[v]||0)+r.rent});pl.forEach(function(x){if(isR(x.k)){var v=x.k.slice(2);o[v]=(o[v]||0)-x.a}});return o}
+var PK={c:'👥 سهم همکار',e:'🛠 حساب هزینه وسایل',d:'🧴 حساب مواد شوینده'},pkind='c';
 function fcost(){if(fo!==null)return fo;var t=0;data.forEach(function(r){if(r.pay)t+=tt(r)-r.rent});return t}
 function esum(){var t=0;eq.forEach(function(x){t+=x.a});return t}
 function pdsum(){var t=0;pl.forEach(function(x){if(x.k=='d'||x.k=='e')t+=x.a});return t}
@@ -510,14 +519,15 @@ $('fr').onclick=function(){fo=null;saveFo();renderE();renderP()};
 var dn=0;try{dn=+(localStorage.getItem('hesab_dn')||0)}catch(e){}
 function saveDn(lo){try{localStorage.setItem('hesab_dn',String(dn))}catch(e){}if(lo||!rem())return;window.SB.from('hesab_kv').upsert({key:'dv',value:String(dn)},{onConflict:'user_id,key'}).then(function(){})}
 $('dvn').oninput=function(){dn=+this.value||0;saveDn();renderE()};
-function renderP(){var by={c:0,e:0,d:0},t=0;pl.forEach(function(x){var k=x.k||'c';by[k]=(by[k]||0)+x.a;t+=x.a});
+function renderP(){var by={c:0,e:0,d:0},t=0;pl.forEach(function(x){var k=x.k||'c';if(isR(k))k='r';by[k]=(by[k]||0)+x.a;t+=x.a});
+var vb=vbal(),cv=$('pvh').value;$('pvh').innerHTML='<option value="">'+(Object.keys(vb).length?'انتخاب نوع ماشین':'ابتدا کرایه و ماشین را ثبت کنید')+'</option>'+Object.keys(vb).map(function(v){return'<option value="'+esc(v)+'">'+esc(v)+'</option>'}).join('');$('pvh').value=vb[cv]!==undefined?cv:'';
 var f=fcost();
 $('pe').style.display=pl.length?'none':'block';
-$('ps').innerHTML=cards([['🧮 هزینه خدمات نهایی',f],['👥 واریز به همکار',by.c],['🧴 واریز به حساب مواد شوینده',by.d]].concat(by.e?[['🛠 واریز به حساب هزینه وسایل (قبلی)',by.e]]:[],[['✅ مانده هزینه خدمات نهایی',f-t]]));
+$('ps').innerHTML=cards([['🧮 هزینه خدمات نهایی',f],['👥 سهم همکار',by.c],['🚚 کرایه واریزشده',by.r||0],['🧴 واریز به حساب مواد شوینده',by.d]].concat(by.e?[['🛠 واریز به حساب هزینه وسایل (قبلی)',by.e]]:[],[['✅ مانده هزینه خدمات نهایی',f-(t-(by.r||0))]],Object.keys(vb).map(function(v){return['🚚 موجودی کرایه '+esc(v),vb[v]]})));
 var o=pl.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){return pd(b.x)<pd(a.x)?-1:1});
-$('pb').innerHTML=o.map(function(q){var x=q.x;return'<tr><td>'+fd(x)+'</td><td>'+PK[x.k||'c']+'</td><td>'+esc(x.n)+'</td><td dir="ltr">'+mask(x.c)+'</td><td><b>'+fa.format(x.a)+'</b></td><td dir="ltr">'+esc(x.r||'—')+'</td><td><button class="x" onclick="dP('+q.i+')">🗑</button></td></tr>'}).join('');
+$('pb').innerHTML=o.map(function(q){var x=q.x;return'<tr><td>'+fd(x)+'</td><td>'+pkl(x.k||'c')+'</td><td>'+esc(x.n)+'</td><td dir="ltr">'+mask(x.c)+'</td><td><b>'+fa.format(x.a)+'</b></td><td dir="ltr">'+esc(x.r||'—')+'</td><td><button class="x" onclick="dP('+q.i+')">🗑</button></td></tr>'}).join('');
 $('pf').innerHTML=pl.length?'<tr><td>جمع کل (ریال)</td><td></td><td></td><td></td><td>'+fa.format(t)+'</td><td></td><td></td></tr>':''}
-document.querySelectorAll('#ptp button').forEach(function(b){b.onclick=function(){pkind=b.dataset.k;document.querySelectorAll('#ptp button').forEach(function(x){x.classList.toggle('on',x===b)});$('pnl').textContent={c:'نام و نام خانوادگی همکار',e:'نام صاحب حساب هزینه وسایل',d:'نام صاحب حساب مواد شوینده'}[pkind]}});
+document.querySelectorAll('#ptp button').forEach(function(b){b.onclick=function(){pkind=b.dataset.k;document.querySelectorAll('#ptp button').forEach(function(x){x.classList.toggle('on',x===b)});$('pnl').textContent={c:'نام و نام خانوادگی همکار',e:'نام صاحب حساب هزینه وسایل',d:'نام صاحب حساب مواد شوینده'}[pkind];ttl()}});
 renderL();
 var edi=-1;
 function resetF(){cSl();edi=-1;srcT=null;['nm','vil','area','ac','rent','veh','misc','disc'].forEach(function(i){$(i).value=''});lines=[];fillSvc('');svcPrice();renderLines();$('add').textContent='➕ افزودن';$('cn').style.display='none'}
